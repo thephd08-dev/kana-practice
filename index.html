@@ -1320,7 +1320,7 @@ fieldset>legend~*{clear:both}
 /* Learn banner: framed like a print */
 .banner{border:1.5px solid var(--ink)!important;border-radius:16px!important;box-shadow:4px 4px 0 var(--hard)!important;overflow:hidden}
 .banner-text h1{font-family:var(--display)}
-.banner-text .seg2,.tracks{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}
+.banner-text .seg2,.tracks{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}
 .banner-text .seg2 .opt,.tracks .opt{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 4px!important;background:var(--surface)!important;color:var(--ink)!important}
 .banner-text .seg2 .opt span,.tracks .opt span{font-family:var(--kana);font-weight:600;font-size:1rem}
 .banner-text .seg2 .opt small,.tracks .opt small{font-size:.68rem;font-weight:700;color:var(--ink-soft)}
@@ -1425,8 +1425,8 @@ fieldset>legend~*{clear:both}
 .pq-result .r-actions,.pq-result .pt-nextlv{display:grid;gap:8px;margin-top:10px}
 .pq-result .r-actions button,.pq-result .pt-nextlv button{width:100%;padding:12px}
 
-/* Five learning tracks */
-.banner-text .seg2,.tracks{grid-template-columns:repeat(5,1fr)!important;gap:5px!important}
+/* Six learning tracks: two rows of three */
+.banner-text .seg2,.tracks{grid-template-columns:repeat(3,1fr)!important;gap:5px!important}
 .banner-text .seg2 .opt small,.tracks .opt small{font-size:.62rem!important}
 .banner-text .seg2 .opt span,.tracks .opt span{font-size:.8rem!important;white-space:nowrap;letter-spacing:-.02em}
 .banner-text .seg2 .opt,.tracks .opt{padding:6px 2px!important;min-width:0}
@@ -2136,6 +2136,91 @@ body:has(#arcade:not([hidden]))::after{display:none}
   body[data-ingame="1"] #game #w-ans .ans{min-height:0;padding-top:9px;padding-bottom:9px}
   body[data-ingame="1"] #game .g-head #w-count,body[data-ingame="1"] #game .g-head #e-count,body[data-ingame="1"] #game .g-head #s-count,body[data-ingame="1"] #game .g-head #s-lv{display:none}
 }
+.ar-due{display:block;margin-top:4px}
+.ar-due b{color:var(--shu)}
+.r-rev{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--ok) 45%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--ok) 10%,var(--surface));color:var(--ink);font-size:.95rem}
+.r-rev .rv-ico{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--ok);color:#fff;font-family:"Shippori Mincho B1",serif;font-weight:800}
+.leech{margin:12px auto 0;padding:10px 12px;max-width:440px;border:1px dashed color-mix(in srgb,var(--shu) 55%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--shu) 6%,var(--surface));text-align:left;font-size:.92rem}
+.leech p{margin:0 0 8px}
+.lc-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.lc-k{display:grid;justify-items:center;min-width:56px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.lc-k b{font-family:var(--kana);font-size:1.9rem;line-height:1.1;font-weight:500}
+.lc-k small{color:var(--ink-soft);font-weight:700}
+.lc-k.on{border:2px solid var(--shu);background:color-mix(in srgb,var(--shu) 10%,var(--surface))}
+.lc-ed textarea{width:100%;margin-top:4px}
+.leech .secondary{margin-top:6px}
+.mix-tag{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--ok) 16%,var(--surface));color:var(--ink);font-size:.78rem;font-weight:800}
+.mem-score{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--ok) 8%,var(--surface));max-width:520px}
+.mem-score b{font-size:1.9rem;line-height:1;color:var(--ok);flex:none}
+.mem-score.empty b{color:var(--ink-soft);font-size:1.3rem}
+.mem-score span{color:var(--ink);font-size:.92rem}
+.mem-known{margin:6px 0 12px;color:var(--ink-soft)}
+.cal{max-width:520px}
+.cal-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.cal-h span{color:var(--ink-soft);font-size:.88rem}
+.cal-grid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
+.cal-d{display:block;aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.cal-d.l1{background:color-mix(in srgb,var(--ok) 35%,transparent)}
+.cal-d.l2{background:color-mix(in srgb,var(--ok) 60%,transparent)}
+.cal-d.l3{background:color-mix(in srgb,var(--ok) 82%,transparent)}
+.cal-d.l4{background:var(--ok)}
+.cal-key{display:flex;align-items:center;justify-content:flex-end;gap:3px;margin-top:6px;color:var(--ink-soft);font-size:.78rem}
+.cal-key .cal-d{width:11px}
+/* Listening track */
+.ls-cards{display:grid;gap:14px;max-width:640px}
+.ls-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--ai) 10%,var(--surface)),var(--surface))}
+.ls-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--ai);color:#fff}
+.ls-ic .ico{width:26px;height:26px}
+.ls-ic span{font-family:var(--kana);font-size:1.7rem;font-weight:600}
+.ls-body{display:grid;gap:4px;min-width:0}
+.ls-body>span{color:var(--ink-soft);font-size:.92rem}
+.ls-cats{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.ls-cats li{display:flex;align-items:baseline;gap:5px;padding:3px 9px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:.78rem}
+.ls-cats li span{font-family:var(--kana);font-weight:600}
+.ls-cats li small{color:var(--ink-soft);font-weight:700}
+.ls-sc{margin-top:6px}
+.ls-sc .opt{font-family:var(--kana)}
+@media (max-width:520px){.ls-card{grid-template-columns:auto 1fr}.ls-card>.primary{grid-column:1/-1}}
+.ls-head{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-bottom:8px}
+.ls-head>b{font-size:1.05rem}
+.ls-head .ls-n{margin-left:auto;color:var(--ink-soft)}
+.ls-head .back-link{margin:0}
+.ls-stage{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 14px 18px;border:1px solid var(--line);border-radius:18px;background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--ai) 12%,var(--surface)),var(--surface))}
+.ls-play{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;border:none;cursor:pointer;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--ai) 55%,#fff),var(--ai) 68%);box-shadow:0 10px 24px color-mix(in srgb,var(--ai) 35%,transparent),inset 0 -5px 10px rgba(0,0,0,.18);touch-action:manipulation;transition:transform .2s var(--spring)}
+.ls-play .ico{width:40px;height:40px}
+.ls-play:active{transform:scale(.94)}
+#listen .feedback:empty{min-height:0;margin:0}
+#listen .feedback{margin-top:4px}
+.ls-stage .rv-q{margin:4px 0}
+.ls-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:440px}
+.ls-opts.n3{grid-template-columns:repeat(3,1fr)}
+.ls-o{display:grid;justify-items:center;gap:2px;padding:14px 6px!important;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.ls-o b{font-family:var(--kana);font-size:2.1rem;font-weight:500;line-height:1.15}
+.ls-o small{color:var(--ink-soft);font-weight:700}
+.ls-o:active{transform:translateY(2px)}
+.ls-cmp,.ls-rec{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:6px;max-width:460px}
+.ls-cmp>span,.ls-rec-l{font-weight:800;color:var(--ink-soft);font-size:.85rem}
+.ls-rec{padding:8px 10px;border:1px dashed var(--line);border-radius:12px}
+.ls-rec-n{flex-basis:100%;text-align:center;color:var(--ink-soft);min-height:1.2em}
+.ls-rb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:800;cursor:pointer;touch-action:manipulation}
+.ls-rb .ico{width:17px;height:17px}
+.ls-rb span[lang]{font-family:var(--kana);font-size:1.1rem;font-weight:600}
+.ls-rb:active{transform:translateY(1px)}
+.ls-rb:disabled{opacity:.45;cursor:default}
+.ls-rb.rec{border-color:color-mix(in srgb,var(--shu) 55%,var(--line));color:var(--shu)}
+.ls-rb.rec.on{background:var(--shu);color:#fff;animation:recpulse 1s ease-in-out infinite}
+@keyframes recpulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--shu) 25%,transparent)}}
+@media (prefers-reduced-motion:reduce){.ls-rb.rec.on{animation:none}}
+.sp-slots,.sp-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;max-width:460px}
+.sp-slots{min-height:60px;padding:8px;border-bottom:2px solid var(--line)}
+.sp-gap{width:50px;height:54px;border:2px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:10px}
+.sp-t{min-width:50px;height:54px;font-family:var(--kana);font-size:1.6rem;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.sp-t:disabled{opacity:.3}
+.sp-slots .sp-t:disabled{opacity:1}
+.sp-t.good{background:color-mix(in srgb,var(--ok) 22%,var(--surface));border-color:var(--ok)}
+.sp-t.bad{background:color-mix(in srgb,var(--bad) 18%,var(--surface));border-color:var(--bad)}
+.sp-pic{display:inline-block;width:1.8em;height:1.8em;vertical-align:-.55em}
+#listen .next-wrap{display:flex;gap:10px;justify-content:center}
 /* ---------- Results ---------- */
 #game .result{position:relative;overflow:hidden}
 .result .sum-hero{display:flex;align-items:center;gap:14px}
@@ -2288,6 +2373,7 @@ body:has(#arcade:not([hidden]))::after{display:none}
           <button class="opt" data-lscript="j"><span lang="ja">漢字</span><small>Kanji</small></button>
           <button class="opt" data-ltrack="p"><span lang="ja">助詞</span><small>Particles</small></button>
           <button class="opt" data-ltrack="r"><span lang="ja">読む</span><small>Stories</small></button>
+          <button class="opt" data-ltrack="l"><span lang="ja">耳</span><small>Listening</small></button>
         </div>
       </div>
     </div>
@@ -2559,6 +2645,7 @@ body:has(#arcade:not([hidden]))::after{display:none}
       <p>Kana Practice does not collect, share or sell any personal data. There is no account or sign-in, no ads and no analytics, and the app makes no network requests: lessons, voice clips, fonts and pictures are all built in.</p>
       <p>Your progress, settings and streak are stored only on this device, and deleting the app deletes them. Backup and sync only writes to a file you choose.</p>
       <p>If you turn on the daily reminder, your phone schedules it on the device; nothing is sent anywhere.</p>
+      <p>“Say it yourself” uses the microphone only while you record. The recording stays in memory on your device so you can play it back, and it is gone when you move on. It is never saved or sent.</p>
     </div>
     <p><button class="link" id="tour-again">Take the welcome tour again</button></p>
     <p><button class="link" id="reset-game">Reset level, XP and badges</button></p>
@@ -2571,6 +2658,7 @@ body:has(#arcade:not([hidden]))::after{display:none}
   </section>
 
   <!-- Particles -->
+  <section id="listen" hidden></section>
   <section id="particles" hidden>
     <div id="pt-home"></div>
     <div id="pt-lesson" hidden></div>
@@ -2895,11 +2983,11 @@ function speak(t, rate){
 }
 
 // Navigation
-const SECTIONS = ['home','learn','setup','play','summary','arcade','game','profile','chart','review','particles','read'];
+const SECTIONS = ['home','learn','setup','play','summary','arcade','game','profile','chart','review','particles','read','listen'];
 function show(name){
   SECTIONS.forEach(s => $('#' + s).hidden = s !== name);
   document.querySelectorAll('.tab').forEach(t => {
-    const tab = { home: 'home', review: 'home', learn: 'learn', particles: 'learn', read: 'learn', profile: 'profile', chart: 'profile', arcade: 'arcade', game: 'arcade' }[name] || 'setup';
+    const tab = { home: 'home', review: 'home', learn: 'learn', particles: 'learn', read: 'learn', listen: 'learn', profile: 'profile', chart: 'profile', arcade: 'arcade', game: 'arcade' }[name] || 'setup';
     const on = t.dataset.go === tab;
     on ? t.setAttribute('aria-current','page') : t.removeAttribute('aria-current');
   });
@@ -2915,6 +3003,7 @@ function show(name){
   if (name === 'profile') renderProfile();
   if (name === 'review') startReview();
   if (name === 'particles') renderParticles(); else stopPQuiz();
+  if (name === 'listen') renderListen(); else lsStop();
   if (name === 'learn' || name === 'setup' || name === 'profile') renderReviewEntry();
   if (name !== 'game') stopGame();
   soundScene(name);
@@ -2994,11 +3083,14 @@ function startRound(p, total, opts){
   if (settings.mode === 'write') { p = p.filter(it => strokesFor(it.kana)); if (!p.length) { show('setup'); $('#start-err').textContent = 'None of the selected characters can be written yet. Pick basic kana, voiced kana or kanji rows.'; return; } }
   const retry = !!(opts && opts.retry);
   round = { pool: p, total, i: 0, done: 0, score: 0, streak: 0, best: 0, missed: new Map(), last: null, answered: true, timer: null, xp: 0, retry, queue: retry ? shuffle(p.slice()) : null };
+  const ids = new Set(p.map(x => x.id)), scripts = new Set(p.map(x => x.script));
+  round.extra = retry || settings.mode === 'write' ? [] : shuffle(dueIds().filter(id => { const it = BY_ID[id]; return it && !ids.has(id) && scripts.has(it.script) && ALL.includes(it); })).slice(0, 3).map(id => BY_ID[id]);
+  round.extraIds = new Set(round.extra.map(x => x.id));
   show('play');
   advance();
 }
 function pickWeighted(list){
-  const ws = list.map(i => WEIGHT[level(i.id)]);
+  const ws = list.map(i => WEIGHT[level(i.id)] * dueBoost(i.id));
   let r = Math.random() * ws.reduce((a, b) => a + b, 0);
   for (let k = 0; k < list.length; k++) { r -= ws[k]; if (r <= 0) return list[k]; }
   return list[list.length - 1];
@@ -3018,9 +3110,11 @@ function advance(){
   round.i++;
   round.answered = false;
   const choices = round.pool.length > 1 ? round.pool.filter(x => x.id !== round.last) : round.pool;
-  const item = pickWeighted(choices);
+  let item = pickWeighted(choices);
+  if (round.extra && round.extra.length && round.i > 1 && Math.random() < .3) item = round.extra.shift();
   round.last = item.id; round.item = item;
   renderQuestion(item);
+  if (round.extraIds && round.extraIds.has(item.id)) $('#feedback').insertAdjacentHTML('afterbegin', '<span class="mix-tag">Review card from earlier</span> ');
 }
 function buildOptions(item, src){
   const used = new Set(item.alts); const out = [];
@@ -4172,7 +4266,7 @@ function renderArcade(){
   const p = pool();
   const sc = { h: 'hiragana', k: 'katakana', both: 'hiragana and katakana', j: 'kanji' }[settings.script];
   $('#arcade-pool').innerHTML = p.length
-    ? `Games use your Practice selection: ${p.length} ${sc}. <button class="link" data-nav="setup">Change</button>`
+    ? `Games use your Practice selection: ${p.length} ${sc}. <button class="link" data-nav="setup">Change</button>${(() => { const d = dueIds().length; return d ? `<span class="ar-due"><b>${d} review${d === 1 ? '' : 's'} due.</b> Games bring them up more often, and right answers count as reviews.</span>` : ''; })()}`
     : `Choose characters in Practice first. <button class="link" data-nav="setup">Go to Practice</button>`;
   Street.mount($('#machines'), p.length);
 }
@@ -4182,7 +4276,7 @@ document.addEventListener('click', e => {
   const pl = e.target.closest('[data-play]');
   if (pl && !pl.disabled) startMachine(pl.dataset.play);
 });
-let gameCur = null;
+let gameCur = null, gameRev = 0;
 function hudMute(){
   const h = document.querySelector('#game .g-head'); if (!h || h.querySelector('.g-snd')) return;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'g-snd';
@@ -4192,7 +4286,7 @@ function hudMute(){
 }
 function stopGame(){ const g = gameCur; gameCur = null; if (g) { try { g.stop(); } catch (e) {} } setTimeout(pumpRewards, 600); }
 function startMachine(id){
-  show('game'); stopGame(); gameMissed.clear();
+  show('game'); stopGame(); gameMissed.clear(); gameRev = 0;
   gameCur = ({ rain: rainGame, match: matchGame, sprint: sprintGame, words: wordsGame, sentence: sentenceGame, ear: earGame, ronin: roninGame })[id](id);
   hudMute();
 }
@@ -4215,6 +4309,7 @@ function gameOver(id, o){
     </div>
     <div class="r-level"><span class="r-lv">Lv ${Lnow.lv}</span><div class="r-bar" role="img" aria-label="Level ${Lnow.lv}: ${Lnow.rest} of ${Lnow.need} XP"><i style="width:${lvUp ? 0 : Lprev.rest / Lprev.need * 100}%"></i></div>
       <p class="r-xpline"><b class="gain r-xp">+${o.xp}</b> XP ${lvUp ? `<span class="r-up">Level up!</span>` : ''}<span>${Lnow.need - Lnow.rest} XP to level ${Lnow.lv + 1}</span></p></div>
+    ${gameRev ? (() => { const left = dueIds().length; return `<p class="r-rev"><span class="rv-ico" aria-hidden="true">復</span><span><b>${gameRev} review${gameRev === 1 ? '' : 's'} done</b> while you played. ${left ? `${left} still due.` : 'All caught up for today.'}</span></p>`; })() : ''}
     ${o.extra || ''}
     <div class="btns"><button class="primary" data-play="${id}">${ICON['rotate-ccw']} Play again</button>${missedList.length ? `<button class="secondary" id="r-missed">Practise the ${missedList.length === 1 ? 'one' : missedList.length} you missed</button>` : ''}<button class="secondary" data-nav="arcade">Back to the arcade</button></div>
   </div>`;
@@ -5761,7 +5856,8 @@ function pickWords(src, n){
     if (st.c + st.x === 0) w *= 2.4;
     else if (st.x > st.c) w *= 1.8;
     if (st.s >= 3) w *= .2;
-    if (ago <= 1) w *= .03; else if (ago <= 3) w *= .25; else if (ago <= 6) w *= .6;
+      const db = dueBoost('w:' + x.w);
+      if (db > 1) w *= db; else if (ago <= 1) w *= .03; else if (ago <= 3) w *= .25; else if (ago <= 6) w *= .6;
     return w;
   };
   const out = [], cand = pool.slice();
@@ -8057,13 +8153,25 @@ if (!G.srs) {
   });
   Object.entries(G.ws || {}).forEach(([w, st]) => { if (st.c > 0 && wordById('w:' + w)) { const d = st.s >= 3 ? 4 : st.c > st.x ? 2 : 0; G.srs['w:' + w] = { iv: Math.max(1, d), ease: 2.3, due: t0 + d * DAY, reps: 1, lapses: 0 }; } });
 }
+if (!G.dayLog) { G.dayLog = {}; Object.keys(G.revDays || {}).forEach(d => G.dayLog[d] = 1); if (G.lastDay) G.dayLog[G.lastDay] = G.dayLog[G.lastDay] || 1; }
+function logDay(){ if (!G.dayLog) G.dayLog = {}; const d = dayStr(); G.dayLog[d] = (G.dayLog[d] || 0) + 1; }
+// recall on cards that had gone 7+ days, counted only when they came due: the honest "do you still know it" number
+function logRecall(c, ok){ if (!c || (c.iv || 0) < 7) return; const r = G.ret || (G.ret = { n: 0, ok: 0 }); r.n++; if (ok) r.ok++; }
 function srsTouch(id, ok){
   if (!G.srs) G.srs = {};
   const c = G.srs[id];
+  logDay(); if (c && c.due <= Date.now()) logRecall(c, ok);
   if (ok && !c) G.srs[id] = { iv: 0, ease: 2.3, due: todayStart() + DAY, reps: 0, lapses: 0 };
-  else if (!ok && c) c.due = Math.min(c.due, Date.now());
+  else if (ok && c.due <= Date.now()) {
+    // a correct answer on a due card counts as a Good review, so time in the games is review time too
+    const iv = nextIv(c, 'good'); c.iv = iv; c.reps = (c.reps || 0) + 1; c.due = todayStart() + iv * DAY; delete c.miss;
+    if (gameCur) gameRev++;
+  }
+  else if (!ok && c) { if (c.iv >= 1) c.lapses = (c.lapses || 0) + 1; c.iv = 0; c.miss = 1; c.due = Math.min(c.due, Date.now()); }
   saveG(); renderReviewEntry();
 }
+// due cards come up about 4 times as often in games (6 times for cards missed twice or more)
+function dueBoost(id){ const c = G.srs && G.srs[id]; if (!c || c.due > Date.now()) return 1; return (c.lapses || 0) >= 2 ? 6 : 4; }
 function dueIds(){ const now = Date.now(); return Object.entries(G.srs || {}).filter(([id, c]) => c.due <= now && cardExists(id)).sort((a, b) => a[1].due - b[1].due).map(([id]) => id); }
 function nextIv(c, grade){
   if (grade === 'hard') return Math.max(1, Math.round((c.iv || 1) * 1.2));
@@ -8117,15 +8225,16 @@ function nextReview(){
 function reviewAnswer(b){
   if (!rv || rv.answered) return; rv.answered = true;
   const f = rv.info, ok = b.dataset.a === f.answer, c = G.srs[rv.id];
+  logDay(); logRecall(c, ok);
   if (f.furi) $('#rv-furi').innerHTML = furiHTML(f.furi, { force: true });
   document.querySelectorAll('#rv-ans .ans').forEach(x => { x.disabled = true; x.classList.add(x.dataset.a === f.answer ? 'correct' : x === b ? 'wrong' : 'dim'); });
   if (settings.voice) speak(f.say);
   sfx(ok ? 'correct' : 'miss', { streak: rv.ok + 1 });
   const fb = $('#rv-fb');
   if (!ok) {
-    c.lapses = (c.lapses || 0) + 1; c.ease = Math.max(1.3, (c.ease || 2.3) - .2); c.iv = 0; c.due = Date.now();
+    c.lapses = (c.lapses || 0) + 1; c.ease = Math.max(1.3, (c.ease || 2.3) - .2); c.iv = 0; c.miss = 1; c.due = Date.now();
     rv.failed.add(rv.id); rv.q.splice(Math.min(3, rv.q.length), 0, rv.id);
-    fb.innerHTML = `<span class="no">Not quite.</span> ${K(f.prompt)}${f.pic && f.kind !== 'Word' ? `<span class="pic">${f.pic}</span>` : ''} is <b>${f.answer}</b>${f.extra ? `, ${f.extra}` : ''}. It will come back in a moment.${hookCue(f.prompt)}`;
+    fb.innerHTML = `<span class="no">Not quite.</span> ${K(f.prompt)}${f.pic && f.kind !== 'Word' ? `<span class="pic">${f.pic}</span>` : ''} is <b>${f.answer}</b>${f.extra ? `, ${f.extra}` : ''}. It will come back in a moment.${hookCue(f.prompt)}${leechHTML(f, c)}`;
     saveG(); const nx = $('#rv-next'); nx.hidden = false; nx.focus({ preventScroll: true });
     return;
   }
@@ -8142,11 +8251,34 @@ function finishCard(grade, silent){
   const iv = relearn ? 1 : nextIv(c, grade);
   if (grade === 'hard') c.ease = Math.max(1.3, c.ease - .15);
   if (grade === 'easy') c.ease = Math.min(2.8, c.ease + .15);
-  c.iv = iv; c.reps = (c.reps || 0) + 1; c.due = todayStart() + iv * DAY;
+  c.iv = iv; c.reps = (c.reps || 0) + 1; c.due = todayStart() + iv * DAY; delete c.miss;
   rv.done++; rv.xp += relearn ? 2 : 4; rv.failed.delete(rv.id); G.rvCount = (G.rvCount || 0) + 1;
   saveG();
   if (!silent) nextReview();
 }
+// a kana missed 3+ times gets its look-alikes side by side, and a place to write a memory hook
+function leechHTML(f, c){
+  if (!f.it || !c || (c.lapses || 0) < 3) return '';
+  const it = f.it, grp = it.kana.length === 1 ? CONFUSABLE.find(g => g.includes(it.kana)) : null;
+  const twins = grp ? [...grp].map(k => ALL.find(x => x.kana === k && x.script === it.script) || ALL.find(x => x.kana === k)).filter(Boolean) : [];
+  const row = twins.length > 1 ? `<div class="lc-row">${twins.map(x => `<span class="lc-k${x.id === it.id ? ' on' : ''}"><b lang="ja">${x.kana}</b><small>${x.r}</small></span>`).join('')}</div>` : '';
+  const hasHook = (G.hooks || {})[it.kana];
+  return `<div class="leech" data-k="${it.kana}"><p><b>Tricky one.</b> You have missed <span lang="ja">${it.kana}</span> ${c.lapses} times.${row ? ' Look at how it differs from its look-alikes:' : ''}</p>${row}${hasHook ? '' : `<button class="link" data-leech="hook">Write your own memory hook for <span lang="ja">${it.kana}</span></button>`}</div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.leech [data-leech]'); if (!b) return;
+  const box = b.closest('.leech'), k = box.dataset.k;
+  if (b.dataset.leech === 'hook') {
+    b.outerHTML = `<label class="hook-ed lc-ed"><span class="hook-l">A picture, story or sound-alike for <span lang="ja">${k}</span></span><textarea maxlength="160" rows="2"></textarea></label><button class="secondary" data-leech="save">Save hook</button>`;
+    box.querySelector('textarea').focus(); return;
+  }
+  if (b.dataset.leech === 'save') {
+    const v = box.querySelector('textarea').value.trim(); if (!v) return;
+    if (!G.hooks) G.hooks = {}; G.hooks[k] = v.slice(0, 160); saveG(); sfx('pop');
+    if (Object.keys(G.hooks).length >= 5) unlock('hook5');
+    box.querySelector('.lc-ed').remove(); b.outerHTML = hookCue(k);
+  }
+});
 function reviewDone(empty){
   const left = dueIds().length, tomorrow = Object.values(G.srs || {}).filter(c => c.due > Date.now() && c.due <= todayStart() + DAY * 2 - 1).length;
   if (!empty && rv && rv.done) {
@@ -8176,6 +8308,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if ($('#review').hidden || !rv) return;
+  if (e.target.closest && e.target.closest('textarea, input')) return;
   const t = e.target; if (t.tagName === 'BUTTON' && !t.disabled && (e.key === 'Enter' || e.key === ' ')) return;
   if (!rv.answered && /^[1-4]$/.test(e.key)) { const b = document.querySelectorAll('#rv-ans .ans')[+e.key - 1]; if (b) reviewAnswer(b); return; }
   const grades = !$('#rv-grades').hidden;
@@ -8207,7 +8340,26 @@ function renderReviewStats(){
   const max = Math.max(1, ...days);
   const mature = cards.filter(c => c.iv >= 21).length, young = cards.length - mature;
   el.innerHTML = `<div class="stats"><div class="stat"><b>${cards.length}</b><span>review cards</span></div><div class="stat"><b>${mature}</b><span>well learned (21+ days)</span></div><div class="stat"><b>${Object.keys(G.revDays || {}).length}</b><span>days reviewed</span></div></div>
-    <div class="fc" role="img" aria-label="Reviews due over the next 7 days: ${days.join(', ')}">${days.map((n, i) => `<div class="fc-col"><span class="fc-n">${n}</span><i style="height:${Math.round(n / max * 64) + 4}px"></i><span class="fc-d">${i === 0 ? 'Today' : i === 1 ? 'Tmrw' : new Date(t0 + i * DAY).toLocaleDateString(undefined, { weekday: 'short' })}</span></div>`).join('')}</div>`;
+    <div class="fc" role="img" aria-label="Reviews due over the next 7 days: ${days.join(', ')}">${days.map((n, i) => `<div class="fc-col"><span class="fc-n">${n}</span><i style="height:${Math.round(n / max * 64) + 4}px"></i><span class="fc-d">${i === 0 ? 'Today' : i === 1 ? 'Tmrw' : new Date(t0 + i * DAY).toLocaleDateString(undefined, { weekday: 'short' })}</span></div>`).join('')}</div>
+    ${memoryHTML(cards)}`;
+}
+function memoryHTML(cards){
+  const r = G.ret || { n: 0, ok: 0 }, known = cards.filter(c => !c.miss).length;
+  const score = r.n >= 10
+    ? `<div class="mem-score"><b>${Math.round(r.ok / r.n * 100)}%</b><span>When cards you learned a week or more ago came back, you still knew ${r.ok} of ${r.n}.</span></div>`
+    : `<div class="mem-score empty"><b>${r.n}/10</b><span>Your memory score appears after 10 reviews of cards you learned a week or more ago.</span></div>`;
+  // practice calendar: the last 15 weeks, one square per day
+  const log = G.dayLog || {}, today = new Date(); today.setHours(12, 0, 0, 0);
+  const start = new Date(today); start.setDate(start.getDate() - 104); start.setDate(start.getDate() - start.getDay());
+  const cells = []; let active = 0;
+  for (const d = new Date(start); d <= today; d.setDate(d.getDate() + 1)) {
+    const n = log[dayStr(d)] || 0; if (n) active++;
+    const lv = !n ? 0 : n < 10 ? 1 : n < 30 ? 2 : n < 60 ? 3 : 4;
+    cells.push(`<i class="cal-d l${lv}" title="${d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}: ${n ? n + ' answer' + (n === 1 ? '' : 's') : 'no practice'}"></i>`);
+  }
+  return `${score}<p class="mem-known">You know <b>${known}</b> of your ${cards.length} review cards right now.</p>
+    <div class="cal"><div class="cal-h"><b>Practice calendar</b><span>${active} day${active === 1 ? '' : 's'} in the last 15 weeks</span></div><div class="cal-grid" role="img" aria-label="Practice calendar: ${active} days practised in the last 15 weeks">${cells.join('')}</div>
+    <div class="cal-key" aria-hidden="true">Less <i class="cal-d l0"></i><i class="cal-d l1"></i><i class="cal-d l2"></i><i class="cal-d l3"></i><i class="cal-d l4"></i> More</div></div>`;
 }
 (() => {
   const due = dueIds().length, k = 'kana-rv-toast';
@@ -8275,7 +8427,7 @@ function earGame(id){
   const el = $('#game'), src = wordSrc(), lv = wordLevel(src);
   if (!G.ear) G.ear = {};
   const pool = src.filter(x => x.t <= lv && x.e);
-  const weight = x => (G.ear[x.w] ? 1 / (1 + G.ear[x.w]) : 3) * (x.t === lv ? 2 : 1);
+  const weight = x => (G.ear[x.w] ? 1 / (1 + G.ear[x.w]) : 3) * (x.t === lv ? 2 : 1) * dueBoost('w:' + x.w);
   const list = [], cand = pool.slice();
   while (list.length < 10 && cand.length) { const ws = cand.map(weight); let r = Math.random() * ws.reduce((a, b) => a + b, 0), k = 0; while (k < cand.length - 1 && (r -= ws[k]) > 0) k++; list.push(cand.splice(k, 1)[0]); }
   let i = 0, score = 0, xp = 0, answered = false, alive = true, run = 0;
@@ -9334,8 +9486,215 @@ document.addEventListener('click', e => {
   }
 });
 function ltrackBtns(cur){
-  return [['h', 'ひらがな', 'Hiragana'], ['k', 'カタカナ', 'Katakana'], ['j', '漢字', 'Kanji'], ['p', '助詞', 'Particles'], ['r', '読む', 'Stories']].map(([v, jp, en]) => `<button class="opt" data-ltrack="${v}"${v === cur ? ' aria-pressed="true"' : ''}><span lang="ja">${jp}</span><small>${en}</small></button>`).join('');
+  return [['h', 'ひらがな', 'Hiragana'], ['k', 'カタカナ', 'Katakana'], ['j', '漢字', 'Kanji'], ['p', '助詞', 'Particles'], ['r', '読む', 'Stories'], ['l', '耳', 'Listening']].map(([v, jp, en]) => `<button class="opt" data-ltrack="${v}"${v === cur ? ' aria-pressed="true"' : ''}><span lang="ja">${jp}</span><small>${en}</small></button>`).join('');
 }
+
+
+// ===== Listening track: Sound pairs, Spell it, and a "say it yourself" recorder =====
+const hasClip = t => !!APP_VOICE[foldKana(String(t).trim())];
+const MIC_SVG = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg>';
+const LP_CATS = {
+  voice: { name: 'Voiced or not', eg: 'か / が', tip: 'The two dots (゛) make the sound voiced: your throat buzzes on が but not on か. The circle (゜) makes a popping p.' },
+  shi: { name: 'し, ち or じ', eg: 'し / ち', tip: 'し is a soft "shi", ち starts with a stop like "chi", and じ is the buzzing "ji".' },
+  tsu: { name: 'す, つ or ず', eg: 'す / つ', tip: 'つ starts with a little t, like the end of "cats". す is a plain s, and ず buzzes.' },
+  r: { name: 'r, n or d', eg: 'ら / な', tip: 'The Japanese r is one light tap of the tongue, somewhere between English r, l and d. N is said through the nose.' },
+  long: { name: 'Short or long', eg: 'きょ / きょう', tip: 'A long sound is held about twice as long, and it changes the meaning: ここ is "here", but こうこう is "high school".' }
+};
+const LP_GROUPS = [
+  ['voice', 'かが'], ['voice', 'きぎ'], ['voice', 'くぐ'], ['voice', 'けげ'], ['voice', 'こご'], ['voice', 'さざ'], ['voice', 'そぞ'], ['voice', 'ただ'], ['voice', 'てで'], ['voice', 'とど'],
+  ['voice', 'はばぱ'], ['voice', 'ひびぴ'], ['voice', 'ふぶぷ'], ['voice', 'へべぺ'], ['voice', 'ほぼぽ'],
+  ['shi', 'しちじ'], ['shi', 'しゃちゃじゃ'.match(/../g)], ['shi', 'しょちょじょ'.match(/../g)], ['tsu', 'すつず'],
+  ['r', 'らなだ'], ['r', 'るぬ'], ['r', 'りに'], ['r', 'れね'], ['r', 'ろのど'],
+  ['long', ['きょ', 'きょう']], ['long', ['しゅ', 'しゅう']], ['long', ['じゅ', 'じゅう']], ['long', ['きゅ', 'きゅう']], ['long', ['しょ', 'しょう']], ['long', ['ちょ', 'ちょう']],
+  ['long', ['ここ', 'こうこう']], ['long', ['はる', 'はいる']], ['long', ['すき', 'すきー']]
+].map(([c, g]) => [c, (Array.isArray(g) ? g : [...g]).filter(hasClip)]).filter(([, g]) => g.length >= 2);
+const LP_SHOW = { 'すきー': 'スキー' };
+const LP_MEAN = { 'ここ': 'here', 'こうこう': 'high school', 'はる': 'spring', 'はいる': 'to enter', 'すき': 'to like', 'すきー': 'ski' };
+const lpShow = k => LP_SHOW[k] || k;
+
+const Rec = (() => {
+  let mr = null, stream = null, url = '', timer = 0, chunks = [], onDone = null;
+  const ok = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  const tracksOff = () => { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; };
+  async function start(done){
+    reset(); onDone = done;
+    try { if (canSpeak) speechSynthesis.cancel(); if (appVoiceAudio) appVoiceAudio.pause(); } catch (e) {}
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    chunks = []; mr = new MediaRecorder(stream);
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = () => { tracksOff(); if (chunks.length) url = URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || 'audio/mp4' })); const d = onDone; onDone = null; if (d) d(!!url); };
+    mr.start(); timer = setTimeout(stop, 4000);
+  }
+  function stop(){ clearTimeout(timer); if (mr && mr.state === 'recording') mr.stop(); else tracksOff(); }
+  function play(){ if (!url) return; const a = new Audio(url); a.addEventListener('playing', () => { a.playbackRate = 1; }, { once: true }); a.play().catch(() => {}); }
+  function reset(){ onDone = null; clearTimeout(timer); if (mr && mr.state === 'recording') { mr.onstop = null; mr.stop(); } mr = null; tracksOff(); if (url) URL.revokeObjectURL(url); url = ''; }
+  return { ok, start, stop, play, reset, busy: () => !!(mr && mr.state === 'recording') };
+})();
+const recHTML = say => Rec.ok() ? `<div class="ls-rec" data-say="${say}"><span class="ls-rec-l">Say it yourself</span><button type="button" class="ls-rb rec" data-rec="go">${MIC_SVG}<span>Record</span></button><button type="button" class="ls-rb" data-rec="mine" disabled>${ICON.play}<span>Mine</span></button><button type="button" class="ls-rb" data-rec="voice">${ICON['volume-2']}<span>Voice</span></button><small class="ls-rec-n" role="status"></small></div>` : '';
+document.addEventListener('click', e => {
+  const b = e.target.closest('.ls-rec [data-rec]'); if (!b) return;
+  const box = b.closest('.ls-rec'), say = box.dataset.say, note = box.querySelector('.ls-rec-n'), go = box.querySelector('[data-rec=go]');
+  const a = b.dataset.rec;
+  if (a === 'voice') return speak(say);
+  if (a === 'mine') return Rec.play();
+  if (Rec.busy()) return Rec.stop();
+  go.classList.add('on'); go.querySelector('span').textContent = 'Stop'; note.textContent = 'Recording… say it now.';
+  Rec.start(got => {
+    go.classList.remove('on'); go.querySelector('span').textContent = 'Again';
+    box.querySelector('[data-rec=mine]').disabled = !got;
+    note.textContent = got ? 'Listen to yours, then the voice. Do they match?' : 'Nothing was recorded. Try again.';
+    if (got) { Rec.play(); }
+  }).catch(() => { go.classList.remove('on'); go.querySelector('span').textContent = 'Record'; note.textContent = 'The microphone is not available. You can allow it in your device settings.'; });
+});
+
+let ls = null;
+function lsStop(){ if (ls) ls.alive = false; ls = null; Rec.reset(); }
+function renderListen(){
+  lsStop();
+  const sc = settings.lsScript === 'k' ? 'k' : 'h';
+  const lp = G.lp || {};
+  const catRow = Object.entries(LP_CATS).filter(([k]) => LP_GROUPS.some(g => g[0] === k)).map(([k, c]) => { const st = lp[k]; const pct = st && st[0] ? Math.round(st[1] / st[0] * 100) + '%' : 'new'; return `<li><span lang="ja">${c.eg}</span><b>${c.name}</b><small>${pct}</small></li>`; }).join('');
+  $('#listen').innerHTML = `
+    <div class="seg2 tracks five" role="group" aria-label="Learning tracks">${ltrackBtns('l')}</div>
+    <h1 data-mark="耳">Listening</h1>
+    <p class="lede">Train your ear for the sounds that are easiest to mix up, then spell words you hear. Every sound here is a real recorded voice.</p>
+    <div class="ls-cards">
+      <div class="ls-card"><div class="ls-ic" aria-hidden="true">${ICON['volume-2']}</div><div class="ls-body"><b>Sound pairs</b><span>Hear one sound and pick which it was. 10 questions, more of the pairs you miss.</span><ul class="ls-cats">${catRow}</ul></div><button class="primary" data-ls="pairs">Start</button></div>
+      <div class="ls-card"><div class="ls-ic" aria-hidden="true"><span lang="ja">あ</span></div><div class="ls-body"><b>Spell it</b><span>Hear a word, then build it from kana tiles. Words that are due for review come first.</span>
+        <div class="seg2 ls-sc" role="group" aria-label="Spell words in"><button class="opt" data-lssc="h"${sc === 'h' ? ' aria-pressed="true"' : ''} lang="ja">ひらがな</button><button class="opt" data-lssc="k"${sc === 'k' ? ' aria-pressed="true"' : ''} lang="ja">カタカナ</button></div></div><button class="primary" data-ls="spell">Start</button></div>
+    </div>`;
+}
+document.addEventListener('click', e => {
+  if ($('#listen').hidden) return;
+  const sc = e.target.closest('[data-lssc]'); if (sc) { settings.lsScript = sc.dataset.lssc; save(); sfx('tap'); return renderListen(); }
+  const st = e.target.closest('[data-ls]'); if (st) { sfx('tap'); const k = st.dataset.ls; if (k === 'pairs') return lpStart(); if (k === 'spell') return spStart(); if (k === 'home') return renderListen(); }
+});
+function lsHead(title){ return `<div class="ls-head"><button class="link back-link" data-ls="home">← Listening</button><b>${title}</b><span class="ls-n" id="ls-n"></span><span>Score <b id="ls-sc">0</b></span></div><div class="progress"><i id="ls-bar"></i></div>`; }
+function lsProgress(){ $('#ls-n').textContent = `${Math.min(ls.i + 1, ls.total)} of ${ls.total}`; $('#ls-bar').style.width = (ls.i / ls.total * 100) + '%'; $('#ls-sc').textContent = ls.score; }
+function lsEnd(kind){
+  const xp = ls.score * (kind === 'spell' ? 4 : 2); G.rounds++; saveG(); if (xp) addXP(xp); sfx('win'); if (ls.score >= ls.total - 1) confetti();
+  const again = kind === 'spell' ? 'spell' : 'pairs';
+  $('#listen').innerHTML = `${lsHead(kind === 'spell' ? 'Spell it' : 'Sound pairs')}<div class="sum-hero"><div class="buddy big" aria-hidden="true">${mascot(ls.score >= ls.total * .7 ? 'happy' : 'idle')}</div><div><h1>${ls.score} of ${ls.total}</h1><p class="muted">${ls.score >= ls.total * .7 ? 'Sharp ears!' : 'Ears get better with practice. Try another round.'}</p></div></div>
+    <div class="stats"><div class="stat"><b class="gain" style="margin:0">+${xp}</b><span>XP earned</span></div></div>
+    <div class="btns"><button class="primary" data-ls="${again}">${ICON['rotate-ccw']} Again</button><button class="secondary" data-ls="home">Back to Listening</button></div>`;
+  $('#ls-bar').style.width = '100%'; ls = null; Rec.reset();
+}
+
+// ----- Sound pairs -----
+function lpStart(){
+  lsStop();
+  const lp = G.lp || {}, cats = [...new Set(LP_GROUPS.map(g => g[0]))];
+  const w = c => { const st = lp[c]; return !st || !st[0] ? 2 : 1 + 3 * (1 - st[1] / st[0]); };
+  const qs = [];
+  for (let n = 0; n < 10; n++) {
+    const ws = cats.map(w); let r = Math.random() * ws.reduce((a, b) => a + b, 0), k = 0; while (k < cats.length - 1 && (r -= ws[k]) > 0) k++;
+    const gs = LP_GROUPS.filter(g => g[0] === cats[k]), g = gs[Math.floor(Math.random() * gs.length)];
+    qs.push({ cat: g[0], opts: shuffle(g[1].slice()), ans: g[1][Math.floor(Math.random() * g[1].length)] });
+  }
+  ls = { kind: 'pairs', qs, i: 0, total: qs.length, score: 0, run: 0, answered: false, alive: true };
+  lpRender();
+}
+function lpRender(){
+  const q = ls.qs[ls.i]; ls.answered = false; Rec.reset();
+  $('#listen').innerHTML = `${lsHead('Sound pairs')}
+    <div class="stage ls-stage">
+      <span class="wtag t2">${LP_CATS[q.cat].name}</span>
+      <button class="ls-play" id="ls-play" aria-label="Play the sound again">${ICON['volume-2']}</button>
+      <p class="rv-q">Which one did you hear?</p>
+      <div class="ls-opts n${q.opts.length}">${q.opts.map((o, n) => `<button class="ans ls-o" data-o="${o}"><span class="num">${n + 1}</span><b lang="ja">${lpShow(o)}</b>${LP_MEAN[o] ? `<small>${LP_MEAN[o]}</small>` : ''}</button>`).join('')}</div>
+      <div class="feedback" id="ls-fb" role="status" aria-live="polite"></div>
+      <div class="next-wrap"><button class="primary" id="ls-next" hidden>Next</button></div>
+      <div id="ls-after"></div>
+    </div>`;
+  lsProgress();
+  setTimeout(() => { if (ls && ls.alive && ls.qs[ls.i] === q) speak(q.ans); }, 350);
+}
+function lpAnswer(b){
+  if (!ls || ls.answered) return; ls.answered = true;
+  const q = ls.qs[ls.i], ok = b.dataset.o === q.ans;
+  if (!G.lp) G.lp = {}; const st = G.lp[q.cat] || [0, 0]; st[0]++; if (ok) st[1]++; G.lp[q.cat] = st; logDay(); saveG();
+  document.querySelectorAll('.ls-o').forEach(x => { x.disabled = true; x.classList.add(x.dataset.o === q.ans ? 'correct' : x === b ? 'wrong' : 'dim'); });
+  if (ok) { ls.score++; ls.run++; sfx('correct', { streak: ls.run }); J.hit(b, ls.run); } else { ls.run = 0; sfx('miss'); }
+  $('#ls-fb').innerHTML = `${ok ? '<span class="yes">Correct.</span>' : '<span class="no">Not quite.</span>'} You heard <b lang="ja">${lpShow(q.ans)}</b>. ${LP_CATS[q.cat].tip}`;
+  $('#ls-after').innerHTML = `<div class="ls-cmp"><span>Compare:</span>${q.opts.map(o => `<button type="button" class="ls-rb" data-hear="${o}">${ICON['volume-2']}<span lang="ja">${lpShow(o)}</span></button>`).join('')}</div>${recHTML(q.ans)}`;
+  $('#ls-sc').textContent = ls.score;
+  const nx = $('#ls-next'); nx.hidden = false; nx.focus({ preventScroll: true });
+}
+
+// ----- Spell it -----
+function spStart(){
+  lsStop();
+  const sc = settings.lsScript === 'k' ? 'k' : 'h', src = sc === 'k' ? WORDS_K : WORDS_H, lv = wordLevel(src);
+  const pool = src.filter(x => x.t <= lv && hasClip(x.w) && [...x.w].length >= 2 && [...x.w].length <= 6);
+  const wt = x => { const st = wStat(x.w); return dueBoost('w:' + x.w) * (st.c + st.x === 0 ? 1.5 : st.x > st.c ? 2 : 1) * (x.t === lv ? 1.5 : 1); };
+  const list = [], cand = pool.slice();
+  while (list.length < 8 && cand.length) { const ws = cand.map(wt); let r = Math.random() * ws.reduce((a, b) => a + b, 0), k = 0; while (k < cand.length - 1 && (r -= ws[k]) > 0) k++; list.push(cand.splice(k, 1)[0]); }
+  const chars = [...new Set(pool.flatMap(x => [...x.w]))];
+  ls = { kind: 'spell', list, chars, i: 0, total: list.length, score: 0, run: 0, answered: false, alive: true, built: [] };
+  if (!list.length) { $('#listen').innerHTML = `${lsHead('Spell it')}<p class="lede">No words to spell yet. Read a few words in Picture Theatre first.</p>`; return; }
+  spRender();
+}
+function spTiles(w){
+  const word = [...w.w], twins = new Set();
+  word.forEach(c => { const g = CONFUSABLE.find(g => g.includes(c)); if (g) [...g].forEach(x => { if (!word.includes(x)) twins.add(x); }); });
+  const extra = shuffle([...twins]).slice(0, 2);
+  for (const c of shuffle(ls.chars.slice())) { if (extra.length >= 3) break; if (!word.includes(c) && !extra.includes(c)) extra.push(c); }
+  return shuffle([...word, ...extra]).map((c, i) => ({ c, i }));
+}
+function spRender(){
+  const w = ls.list[ls.i]; ls.answered = false; ls.built = []; ls.tiles = spTiles(w); Rec.reset();
+  $('#listen').innerHTML = `${lsHead('Spell it')}
+    <div class="stage ls-stage">
+      <span class="wtag t2">${[...w.w].length} kana</span>
+      <button class="ls-play" id="ls-play" aria-label="Play the word again">${ICON['volume-2']}</button>
+      <p class="rv-q">Build the word you hear.</p>
+      <div class="sp-slots" id="sp-slots" lang="ja"></div>
+      <div class="sp-bank" id="sp-bank" lang="ja"></div>
+      <div class="feedback" id="ls-fb" role="status" aria-live="polite"></div>
+      <div class="next-wrap"><button class="secondary" id="sp-clear">Clear</button><button class="primary" id="sp-check" disabled>Check</button><button class="primary" id="ls-next" hidden>Next</button></div>
+      <div id="ls-after"></div>
+    </div>`;
+  lsProgress(); spPaint();
+  setTimeout(() => { if (ls && ls.alive && ls.list[ls.i] === w) speak(w.w); }, 350);
+}
+function spPaint(){
+  const w = ls.list[ls.i], n = [...w.w].length;
+  $('#sp-slots').innerHTML = Array.from({ length: n }, (_, k) => { const t = ls.built[k]; return t ? `<button class="tile sp-t" data-out="${k}">${t.c}</button>` : '<span class="sp-gap"></span>'; }).join('');
+  $('#sp-bank').innerHTML = ls.tiles.map(t => `<button class="tile sp-t" data-in="${t.i}"${ls.built.includes(t) ? ' disabled' : ''}>${t.c}</button>`).join('');
+  $('#sp-check').disabled = ls.built.length !== n;
+}
+function spCheck(){
+  if (!ls || ls.answered) return; ls.answered = true;
+  const w = ls.list[ls.i], built = ls.built.map(t => t.c).join(''), ok = built === w.w;
+  if (!G.ws) G.ws = {}; const st = wStat(w.w); if (ok) { st.c++; st.s++; } else { st.x++; st.s = 0; } G.ws[w.w] = st; saveG(); srsTouch('w:' + w.w, ok);
+  const target = [...w.w];
+  document.querySelectorAll('#sp-slots .sp-t').forEach((b, k) => { b.disabled = true; b.classList.add(ls.built[k] && ls.built[k].c === target[k] ? 'good' : 'bad'); });
+  document.querySelectorAll('#sp-bank .sp-t').forEach(b => b.disabled = true);
+  if (ok) { ls.score++; ls.run++; sfx('correct', { streak: ls.run }); J.hit($('#sp-slots'), ls.run); } else { ls.run = 0; sfx('miss'); }
+  $('#ls-fb').innerHTML = `${ok ? '<span class="yes">Correct.</span>' : `<span class="no">Not quite.</span> It is spelled <b lang="ja">${w.w}</b>.`} <span class="pic sp-pic" aria-hidden="true">${w.e}</span> <b lang="ja">${w.w}</b> (${w.r}) means “${w.m}”.`;
+  $('#ls-after').innerHTML = recHTML(w.w);
+  $('#sp-clear').hidden = true; $('#sp-check').hidden = true; $('#ls-sc').textContent = ls.score;
+  speak(w.w);
+  const nx = $('#ls-next'); nx.hidden = false; nx.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => {
+  if ($('#listen').hidden || !ls) return;
+  if (e.target.closest('#ls-play')) { const q = ls.kind === 'pairs' ? ls.qs[ls.i].ans : ls.list[ls.i].w; sfx('tap'); return speak(q); }
+  const h = e.target.closest('[data-hear]'); if (h) return speak(h.dataset.hear);
+  if (e.target.closest('#ls-next')) { ls.i++; if (ls.i >= ls.total) return lsEnd(ls.kind); return ls.kind === 'pairs' ? lpRender() : spRender(); }
+  if (ls.kind === 'pairs') { const o = e.target.closest('.ls-o'); if (o) return lpAnswer(o); return; }
+  if (ls.answered) return;
+  const tin = e.target.closest('[data-in]'); if (tin && !tin.disabled) { const t = ls.tiles[+tin.dataset.in]; const n = [...ls.list[ls.i].w].length; if (ls.built.length < n) { ls.built.push(t); sfx('pop'); spPaint(); } return; }
+  const tout = e.target.closest('[data-out]'); if (tout) { ls.built.splice(+tout.dataset.out, 1); sfx('tap'); spPaint(); return; }
+  if (e.target.closest('#sp-clear')) { ls.built = []; spPaint(); return; }
+  if (e.target.closest('#sp-check')) return spCheck();
+});
+document.addEventListener('keydown', e => {
+  if ($('#listen').hidden || !ls) return;
+  if (e.target.closest && e.target.closest('textarea, input')) return;
+  if (e.key === ' ' && !(e.target.tagName === 'BUTTON')) { e.preventDefault(); const p = $('#ls-play'); if (p) p.click(); return; }
+  if (ls.kind === 'pairs' && !ls.answered && /^[1-3]$/.test(e.key)) { const b = document.querySelectorAll('.ls-o')[+e.key - 1]; if (b) lpAnswer(b); }
+});
 
 // ----- Your own memory hooks -----
 function renderHook(it){
@@ -9547,6 +9906,7 @@ document.addEventListener('click', e => {
 function goTrack(v){
   if (v === 'p') return show('particles');
   if (v === 'r') return show('read');
+  if (v === 'l') return show('listen');
   lview = 'trail'; show('learn');
   const btn = document.querySelector(`#learn [data-lscript="${v}"]`); if (btn) btn.click();
 }
