@@ -2105,6 +2105,37 @@ body:has(#arcade:not([hidden]))::after{display:none}
 .sb .sb-listen{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 16px;border-radius:10px;font:700 1rem/1 var(--ui);cursor:pointer;background:#FFF6DC;color:#2A0C08;border:2px solid #2A0C08;box-shadow:2px 2px 0 #2A0C08}
 .sb .sb-listen:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #2A0C08}
 .sb .sb-listen[hidden]{display:none}
+.g-snd{display:none}
+/* Phones: a game fills one screen. Slim HUD on top, the stage in the middle, controls at the bottom. */
+@media (max-width:760px){
+  body[data-ingame="1"] .top{display:none!important}
+  body[data-ingame="1"] main{padding:max(8px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))!important;max-width:none}
+  body[data-ingame="1"] #game{min-height:calc(100vh - 16px);min-height:calc(100dvh - 16px);display:flex;flex-direction:column}
+  body[data-ingame="1"] #game .g-head{padding:5px 6px 5px 12px;margin-bottom:8px;gap:4px 10px;font-size:.8rem;border-radius:12px;flex-wrap:wrap;min-height:40px}
+  body[data-ingame="1"] #game .g-head .g-name{white-space:nowrap}
+  body[data-ingame="1"] #game .g-head .wlv{display:none}
+  body[data-ingame="1"] #game .progress{margin:0 0 8px}
+  body[data-ingame="1"] #game .keys{display:none}
+  body[data-ingame="1"] #game .g-snd{display:grid;place-items:center;width:32px;height:32px;flex:none;padding:0;border-radius:8px;cursor:pointer;background:transparent;color:inherit;border:1px solid color-mix(in srgb,var(--paper) 30%,transparent)}
+  body[data-ingame="1"] #game .g-snd .ico{width:17px;height:17px}
+  body[data-ingame="1"] #game .g-snd:active{transform:translateY(1px)}
+  body[data-ingame="1"] .omi-scene{height:76px}
+  body[data-ingame="1"] #game .stage.sb.omi{padding:10px 12px!important}
+  body[data-ingame="1"] #sb-fb:empty{min-height:0;margin:0}
+  body[data-ingame="1"] #game .stage.sb.answered #sb-bank,body[data-ingame="1"] #game .stage.sb.answered .sb-tools,body[data-ingame="1"] #game .stage.sb.answered #sb-pattern,body[data-ingame="1"] #game .stage.sb.answered .sb-prompt .w-pic{display:none!important}
+  body[data-ingame="1"] #game .stage.sb.answered .next-wrap{grid-template-columns:1fr 1.3fr}
+  body[data-ingame="1"] .rr-frame{height:min(calc(100vh - 320px),580px);height:min(calc(100dvh - 320px),580px);min-height:300px}
+}
+/* Short phones (iPhone SE): trim decoration so the controls stay on screen */
+@media (max-width:760px) and (max-height:740px){
+  body[data-ingame="1"] #game .feedback:empty{min-height:0;margin:0}
+  body[data-ingame="1"] #game .feedback{margin-top:8px;font-size:.95rem}
+  body[data-ingame="1"] .omi-scene{display:none}
+  body[data-ingame="1"] #game .stage.furin{padding:16px 10px 40px!important}
+  body[data-ingame="1"] #game .stage.kami{height:290px!important;min-height:0!important}
+  body[data-ingame="1"] #game #w-ans .ans{min-height:0;padding-top:9px;padding-bottom:9px}
+  body[data-ingame="1"] #game .g-head #w-count,body[data-ingame="1"] #game .g-head #e-count,body[data-ingame="1"] #game .g-head #s-count,body[data-ingame="1"] #game .g-head #s-lv{display:none}
+}
 /* ---------- Results ---------- */
 #game .result{position:relative;overflow:hidden}
 .result .sum-hero{display:flex;align-items:center;gap:14px}
@@ -2874,6 +2905,7 @@ function show(name){
   });
   window.scrollTo(0, 0);
   document.body.dataset.focus = ['play', 'game', 'review'].includes(name) ? '1' : '';
+  document.body.dataset.ingame = name === 'game' ? '1' : '';
   if (name === 'home') renderHome();
   if (name === 'read') renderStories();
   if (name === 'setup') renderSetup();
@@ -3679,7 +3711,12 @@ const J = (() => {
     if (!c) { c = document.createElement('span'); c.className = 'fx-streak'; host.appendChild(c); }
     c.classList.remove('gone'); c.innerHTML = `<i lang="ja" aria-hidden="true">連</i>${n}`; c.setAttribute('aria-label', `${n} in a row`); bump(c, 1.22);
   }
-  return { burst, pop, shake, flash, bump, setNum, countUp, countIn, answer, streakChip, rm: RM };
+  function hit(el, n){
+    if (!el || RM()) return;
+    el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07)', offset: .14 }, { transform: 'scale(1.07)', offset: .36 }, { transform: 'scale(1)' }], { duration: 230, easing: 'ease-out' });
+    if (n && n % 5 === 0) { const st = el.closest('.stage'); if (st) st.animate([{ transform: 'none' }, { transform: 'translateY(-3px)' }, { transform: 'translateY(2px)' }, { transform: 'none' }], { duration: 170, easing: 'ease-out' }); }
+  }
+  return { burst, pop, shake, flash, bump, setNum, countUp, countIn, answer, streakChip, hit, rm: RM };
 })();
 const GRADES = [[.95, '秀', 'Masterful'], [.75, '優', 'Excellent'], [.5, '良', 'Good'], [0, '可', 'Keep going']];
 const gradeOf = r => GRADES.find(g => r >= g[0]);
@@ -4146,10 +4183,18 @@ document.addEventListener('click', e => {
   if (pl && !pl.disabled) startMachine(pl.dataset.play);
 });
 let gameCur = null;
+function hudMute(){
+  const h = document.querySelector('#game .g-head'); if (!h || h.querySelector('.g-snd')) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'g-snd';
+  const paint = () => { const m = AudioSys.muted; b.innerHTML = m ? ICON['volume-x'] : ICON['volume-2']; b.setAttribute('aria-label', m ? 'Sound off' : 'Sound on'); b.setAttribute('aria-pressed', String(!m)); };
+  b.addEventListener('click', e => { e.stopPropagation(); AudioSys.setMute(!AudioSys.muted); renderSoundUI(); paint(); sfx('tap'); });
+  paint(); const q = h.querySelector('[data-nav="arcade"]'); h.insertBefore(b, q && q.parentNode === h ? q : null);
+}
 function stopGame(){ const g = gameCur; gameCur = null; if (g) { try { g.stop(); } catch (e) {} } setTimeout(pumpRewards, 600); }
 function startMachine(id){
   show('game'); stopGame(); gameMissed.clear();
   gameCur = ({ rain: rainGame, match: matchGame, sprint: sprintGame, words: wordsGame, sentence: sentenceGame, ear: earGame, ronin: roninGame })[id](id);
+  hudMute();
 }
 function gameOver(id, o){
   stopGame();
@@ -5230,6 +5275,7 @@ function rainGame(id){
 
   const VARIANTS = ['red', 'orange', 'red', 'calico', 'orange', 'black'];
   const learner = (G.best[id] || 0) < 10, missedIds = new Set();
+  let freezeUntil = 0;
   function spawn(){
     const free = items.filter(x => !drops.some(d => d.it.id === x.id || d.it.alts.some(a => x.alts.includes(a))));
     const it = pickWeighted(free.length ? free : items);
@@ -5269,6 +5315,7 @@ function rainGame(id){
     }
     J.burst(d.el, { colors: ['#D6EEFA', '#FFFFFF', '#86C3EA', '#F6C453'], n: 16, r: 62, grav: 18 });
     score++; combo++; bestCombo = Math.max(bestCombo, combo);
+    if (!J.rm()) { freezeUntil = performance.now() + 50; if (combo % 5 === 0) J.hit(field, combo); }
     J.setNum($('#r-score'), score); J.streakChip(head, combo);
     J.pop(d.el, combo >= 3 ? `+1  連${combo}` : '+1', combo >= 5 ? 'gold big' : 'gold');
     mark(d.it, true); sfx('scoop'); sfx('lantern', { n: score }); if (combo % 5 === 0) sfx('combo', { n: combo / 5 });
@@ -5292,7 +5339,7 @@ function rainGame(id){
   function loop(now){
     if (!alive) return;
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (!paused) {
+    if (!paused && now >= freezeUntil) {
       const speed = Math.min(150, 32 + score * 1.8) * (learner && score < 5 ? .7 : 1);
       const floor = field.clientHeight - 6;
       for (const d of drops.slice()) {
@@ -5574,7 +5621,7 @@ function sprintGame(id){
       $('#s-flash').innerHTML = combo >= 3 ? `<span class="combo">Combo ×${combo}</span>` : '';
       const pz = b.querySelector('.pz');
       if (!J.rm()) pz.animate([{ transform: 'none' }, { transform: 'translate(10px,-14px) rotate(-25deg)', offset: .25 }, { transform: 'translate(26px,90px) rotate(110deg)', opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' });
-      J.answer(b, true, combo >= 3 ? `+1 ×${combo}` : '+1', combo >= 5 ? 'gold' : 'shu'); J.streakChip(el.querySelector('.g-head'), combo);
+      J.answer(b, true, combo >= 3 ? `+1 ×${combo}` : '+1', combo >= 5 ? 'gold' : 'shu'); J.hit(b, combo); J.streakChip(el.querySelector('.g-head'), combo);
       setTimeout(next, 300);
     } else {
       combo = 0; endAt -= 2000; sfx('ping'); sfx('miss');
@@ -5891,7 +5938,7 @@ function sentenceGame(id){
   const lvStart = sentLevel(), list = pickSentences(8);
   list.forEach(x => { const st = sStat(x.id); st.g = G.sgame; G.ss[x.id] = st; });
   saveG();
-  let i = 0, score = 0, xp = 0, tries = 0, done = false, alive = true, placed = [], bank = [];
+  let i = 0, score = 0, xp = 0, tries = 0, done = false, alive = true, placed = [], bank = [], run = 0;
   if (settings.tileRomaji === undefined) settings.tileRomaji = true;
   el.innerHTML = `
     <div class="g-head"><span class="g-name">Sentence Builder</span><span class="wlv" id="s-lv">Level ${lvStart}: ${SENT_LEVELS[lvStart]}</span><span id="s-count"></span><span>Score <b id="s-sc">0</b></span>${quitBtn}</div>
@@ -5996,7 +6043,7 @@ function sentenceGame(id){
     const pic = $('#sb-pic'); pic.textContent = s.e; pic.style.animation = 'none'; void pic.offsetWidth; pic.style.animation = '';
     $('#sb-pattern').hidden = true; $('#sb-pattern').textContent = 'Pattern: ' + (s.p || SENT_PATTERN[s.lv]);
     omiNew();
-    $('#sb-fb').innerHTML = ''; $('#sb-next').hidden = true; $('#sb-listen').hidden = true; $('#sb-check').hidden = false;
+    $('#sb-fb').innerHTML = ''; $('#sb-next').hidden = true; $('#sb-listen').hidden = true; el.querySelector('.stage.sb').classList.remove('answered'); $('#sb-check').hidden = false;
     draw();
   }
   function breakdown(s){
@@ -6020,8 +6067,8 @@ function sentenceGame(id){
       G.ss[s.id] = st; score++; xp += gain; G.correct++; saveG();
       J.setNum($('#s-sc'), score);
       el.querySelectorAll('#sb-strip .tile').forEach(t => t.classList.add('good'));
-      sfx('correct', { streak: score });
-      const strip = $('#sb-strip'); J.burst(strip, { pal: 'teal', n: 22, r: 110 }); J.pop(strip, tries === 0 ? `完璧! +${gain}` : `+${gain} XP`, 'good big');
+      run++; sfx('correct', { streak: run }); J.streakChip(el.querySelector('.g-head'), run);
+      const strip = $('#sb-strip'); J.hit(strip, run); J.burst(strip, { pal: 'teal', n: 22, r: 110 }); J.pop(strip, tries === 0 ? `完璧! +${gain}` : `+${gain} XP`, 'good big');
       strip.querySelectorAll('.tile').forEach((t, k) => t.style.setProperty('--d', (k * 60) + 'ms')); strip.classList.add('wave');
       $('#sb-fb').innerHTML = `<span class="yes">${tries === 0 ? 'Perfect! Great blessing, 大吉.' : 'Got it! Blessing, 吉.'}</span> <span class="gain">+${gain} XP</span>${breakdown(s)}`;
       omiLuck(tries === 0 ? '大吉' : '吉');
@@ -6036,7 +6083,7 @@ function sentenceGame(id){
         $('#sb-pattern').hidden = false;
         setTimeout(() => el.querySelectorAll('#sb-strip .tile.bad').forEach(t => t.classList.remove('bad')), 1200);
       } else {
-        done = true; st.x++; st.s = 0; G.ss[s.id] = st; saveG();
+        done = true; st.x++; st.s = 0; G.ss[s.id] = st; saveG(); run = 0; J.streakChip(el.querySelector('.g-head'), 0);
         $('#sb-fb').innerHTML = `<span class="no">Bad luck, 凶.</span> Your slip is tied to the rack to leave the bad luck behind. Here is the answer; it will come back soon so you can try again.${breakdown(s)}`;
         omiLuck('凶');
         if (settings.voice) sayLater();
@@ -6048,7 +6095,7 @@ function sentenceGame(id){
   function sayIt(){ const q = list[i - 1]; if (q) speak(q.t.map(t => t[0]).join(''), .75); }
   function sayLater(){ const at = i; setTimeout(() => { if (alive && i === at + 1) sayIt(); }, 650); }
   function finishQ(){
-    $('#sb-listen').hidden = false;
+    $('#sb-listen').hidden = false; el.querySelector('.stage.sb').classList.add('answered');
     i++; $('#s-bar').style.width = (i / list.length * 100) + '%';
     $('#sb-check').hidden = true;
     const nx = $('#sb-next'); nx.hidden = false; nx.textContent = i >= list.length ? 'See results' : 'Next sentence'; nx.focus();
@@ -6221,8 +6268,9 @@ function wordsGame(id){
     const gain = ok ? Math.round((6 + w.t * 2) * (furiPeeked || (w.kana && furiMode() === 'show') ? .5 : 1)) : 0;
     if (w.kana) $('#w-furi').innerHTML = furiHTML(w.kana, { force: true });
     if (ok) { score++; xp += gain; J.setNum($('#w-sc'), score); G.correct++; }
-    sfx(ok ? 'correct' : 'miss', { streak: score });
-    run = ok ? run + 1 : 0; J.answer(b, ok, `+${gain} XP`, 'gold'); J.streakChip(el.querySelector('.g-head'), run);
+    run = ok ? run + 1 : 0;
+    sfx(ok ? 'correct' : 'miss', { streak: run });
+    J.answer(b, ok, `+${gain} XP`, 'gold'); if (ok) J.hit(b, run); J.streakChip(el.querySelector('.g-head'), run);
     if (ok) J.bump($('#w-prompt'), 1.08); else J.shake($('#w-prompt'), .5);
     $('#w-fb').innerHTML = `${ok ? '<span class="yes">Correct.</span>' : '<span class="no">Not quite.</span>'} ${K(w.w)}${w.kana ? ` (<span lang="ja">${w.kana}</span>)` : ''} is <b>${w.r}</b>, meaning “${w.m}”.${ok ? ` <span class="gain">+${gain} XP</span>` : ' It will come back soon for another try.'}`;
     if (settings.voice) speak(w.w);
@@ -8307,8 +8355,9 @@ function earGame(id){
     el.querySelectorAll('.picopt').forEach(x => { x.disabled = true; const ww = src.find(s => s.w === x.dataset.w); x.querySelector('small').textContent = ww ? ww.m : ''; x.classList.add(x.dataset.w === w.w ? 'correct' : x === b ? 'wrong' : 'dim'); });
     G.ear[w.w] = (G.ear[w.w] || 0) + (ok ? 1 : 0); saveG();
     if (ok) { score++; xp += 6; G.correct++; J.setNum($('#e-sc'), score); }
-    sfx(ok ? 'correct' : 'miss', { streak: score });
-    run = ok ? run + 1 : 0; J.answer(b, ok, '+6 XP', 'violet');
+    run = ok ? run + 1 : 0;
+    sfx(ok ? 'correct' : 'miss', { streak: run });
+    J.answer(b, ok, '+6 XP', 'violet'); if (ok) J.hit(b.querySelector('.pic') || b, run);
     if (ok) { sfx('furin'); b.classList.add('ringing'); } J.streakChip(el.querySelector('.g-head'), run);
     $('#e-fb').innerHTML = `${ok ? '<span class="yes">Correct.</span>' : '<span class="no">Not quite.</span>'} You heard ${K(w.w)}${w.kana ? ` (<span lang="ja">${w.kana}</span>)` : ''}, <b>${w.r}</b>: “${w.m}”.${ok ? ' <span class="gain">+6 XP</span>' : ''}`;
     i++; $('#e-bar').style.width = (i / list.length * 100) + '%';
