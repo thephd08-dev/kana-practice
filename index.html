@@ -388,7 +388,7 @@ h1[data-mark]::after{content:attr(data-mark);position:absolute;left:-4px;top:-26
 .m-match .marquee{background-color:var(--ok);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.3' stroke-width='1.6'%3E%3Cpath d='M0 24a24 24 0 0 1 48 0M8 24a16 16 0 0 1 32 0M16 24a8 8 0 0 1 16 0M-24 12a24 24 0 0 1 48 0M-16 12a16 16 0 0 1 32 0M-8 12a8 8 0 0 1 16 0M24 12a24 24 0 0 1 48 0M32 12a16 16 0 0 1 32 0M40 12a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E")}
 .m-sprint .marquee{background:repeating-linear-gradient(-60deg,rgba(255,255,255,.14) 0 8px,transparent 8px 24px),var(--bad)}
 .m-sprint .marquee span{font-style:italic;transform:skewX(-8deg)}
-.m-words .marquee::after{content:"🐱  🍣  ☕  🌸";position:absolute;bottom:8px;font-size:1.05rem;letter-spacing:0;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.m-words .marquee::after{content:"ねこ・すし・はな";position:absolute;bottom:8px;font-size:.95rem;letter-spacing:.08em;font-family:var(--kana)}
 .m-words .marquee span{margin-bottom:18px}
 .m-rain .marquee::before,.m-match .marquee::before,.m-sprint .marquee::before{display:none}
 .node .nlabel{font-size:.75rem;font-weight:700;color:var(--ink-soft);background:var(--surface);border-radius:999px;padding:0 8px}
@@ -1426,7 +1426,9 @@ fieldset>legend~*{clear:both}
 .pq-result .r-actions button,.pq-result .pt-nextlv button{width:100%;padding:12px}
 
 /* Six learning tracks: two rows of three */
-.banner-text .seg2,.tracks{grid-template-columns:repeat(3,1fr)!important;gap:5px!important}
+.banner-text .seg2,.tracks{display:flex!important;gap:6px!important;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:2px}
+.banner-text .seg2::-webkit-scrollbar,.tracks::-webkit-scrollbar{display:none}
+.banner-text .seg2 .opt,.tracks .opt{flex:1 0 64px;scroll-snap-align:start}
 .banner-text .seg2 .opt small,.tracks .opt small{font-size:.62rem!important}
 .banner-text .seg2 .opt span,.tracks .opt span{font-size:.8rem!important;white-space:nowrap;letter-spacing:-.02em}
 .banner-text .seg2 .opt,.tracks .opt{padding:6px 2px!important;min-width:0}
@@ -1654,6 +1656,9 @@ fieldset>legend~*{clear:both}
   --sh-md:0 1px 0 rgba(0,0,0,.35); --sh-lg:0 1px 0 rgba(0,0,0,.35);
 }
 
+:root:root:root[data-contrast="high"]{--ink-soft:color-mix(in srgb,var(--ink) 88%,var(--paper));--line:color-mix(in srgb,var(--ink) 55%,transparent);--edge:color-mix(in srgb,var(--ink) 60%,transparent)}
+:root[data-contrast="high"] body{background-image:none!important}
+:root[data-contrast="high"] body::after{display:none}
 /* ---------- Cotton: kasuri (ikat) dashes replace the notebook grid ---------- */
 body{background-color:var(--paper)!important;background-image:var(--kasuri)!important;background-size:44px 30px!important;background-repeat:repeat!important}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;
@@ -2221,6 +2226,64 @@ body:has(#arcade:not([hidden]))::after{display:none}
 .sp-t.bad{background:color-mix(in srgb,var(--bad) 18%,var(--surface));border-color:var(--bad)}
 .sp-pic{display:inline-block;width:1.8em;height:1.8em;vertical-align:-.55em}
 #listen .next-wrap{display:flex;gap:10px;justify-content:center}
+.rv-type{display:flex;gap:8px;width:100%;max-width:420px;margin:14px auto 0}
+.rv-type input{flex:1;min-width:0;min-height:48px;font-size:1.15rem;padding:8px 12px}
+.rv-type input.ok{border-color:var(--ok)}
+.rv-type input.bad{border-color:var(--bad)}
+.rv-idk{display:block;margin:12px auto 0}
+.mix-tag.again{background:color-mix(in srgb,var(--shu) 16%,var(--surface))}
+/* ===== Design pass ===== */
+/* Today: a stage, not a stack of cards */
+.home-stage{position:relative;height:172px;margin:4px 0 12px;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:4px 4px 0 var(--hard);background:#1B2950}
+.hs-art,.hs-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hs-buddy{position:absolute;left:10px;bottom:-4px;width:86px;height:86px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.hs-buddy svg{width:100%;height:100%}
+.hs-bubble{position:absolute;left:92px;bottom:58px;padding:6px 12px;border:1.5px solid #17233A;border-radius:14px;background:#FFF8E6;color:#17233A;font-family:var(--kana);font-weight:700;font-size:1.05rem;letter-spacing:.06em;box-shadow:2px 2px 0 rgba(0,0,0,.25)}
+.hs-bubble::after{content:"";position:absolute;left:-8px;bottom:9px;border:6px solid transparent;border-right:8px solid #17233A}
+.home-stage .goal-ring{position:absolute;right:10px;top:10px;margin:0;background:color-mix(in srgb,#0E1730 70%,transparent);border-radius:50%;color:#fff}
+.home-stage .goal-ring small{color:#E6ECF1}
+.home-h1{margin:0 0 2px}
+@media (prefers-reduced-motion:no-preference){:root:not([data-motion="reduce"]) .hs-buddy{animation:hsbob 3.2s ease-in-out infinite}}
+@keyframes hsbob{50%{transform:translateY(-4px)}}
+#home .next-card{min-height:84px}
+#home .next-card .tc-icon{width:52px;height:52px;font-size:1.6rem}
+/* Missions as seals */
+#home .missions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#home .missions .ms-head{grid-column:1/-1}
+#home .ms{flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;margin:0;padding:10px 6px 9px;text-align:center;min-height:132px}
+#home .ms .ms-check{width:54px;height:54px;border-radius:50%;border:none;background:conic-gradient(var(--shu) calc(var(--p,0)*360deg),color-mix(in srgb,var(--ink) 14%,transparent) 0);display:grid;place-items:center;position:relative;color:var(--shu);font-size:1.25rem}
+#home .ms .ms-check::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--paper)}
+#home .ms .ms-check{isolation:isolate}
+#home .ms .ms-check::before{z-index:-1}
+#home .ms.ok .ms-check{background:var(--shu);color:#fff}
+#home .ms.ok .ms-check::before{background:transparent;inset:5px;border:1.5px solid rgba(255,255,255,.7)}
+#home .ms.ok .ms-check{transform:rotate(-8deg);font-family:"Shippori Mincho B1",serif;font-weight:800}
+#home .ms .ms-body{display:block;width:100%}
+#home .ms .ms-t{display:block;font-size:.78rem;line-height:1.25;font-weight:700}
+#home .ms .m-bar{display:none}
+#home .ms .ms-n{font-size:.75rem;font-weight:800;color:var(--ink-soft)}
+/* Me tabs */
+.me-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 16px;padding:4px;border:1.5px solid var(--ink);border-radius:12px;background:var(--surface);position:sticky;top:0;z-index:5}
+.me-tabs button{min-height:44px;border:none;border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.me-tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+#profile[data-pane="prog"] > [data-pane]:not([data-pane="prog"]),#profile[data-pane="col"] > [data-pane]:not([data-pane="col"]),#profile[data-pane="set"] > [data-pane]:not([data-pane="set"]){display:none!important}
+#profile[data-pane] > h2[data-pane]:first-of-type{margin-top:0}
+/* Practice: folded character list */
+.chars-fold{margin:0 0 18px;border:1.5px solid var(--ink);border-radius:12px;background:var(--surface);box-shadow:3px 3px 0 var(--hard)}
+.chars-fold>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 14px;cursor:pointer;list-style:none}
+.chars-fold>summary::-webkit-details-marker{display:none}
+.cf-l{font-weight:800}
+.cf-v{flex:1;color:var(--ink-soft);font-weight:700}
+.cf-c{font-weight:800;color:var(--ai);text-decoration:underline;text-underline-offset:3px}
+.chars-fold[open] .cf-c{visibility:hidden}
+.chars-fold>fieldset{margin:0;border:none;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+.chars-fold>fieldset>legend{display:none}
+@media (max-width:520px){
+  #setup .modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #setup .modes .opt{margin:0;padding:10px}
+  #setup .modes .opt .d{font-size:.74rem;line-height:1.25}
+  #setup{padding-bottom:84px}
+}
 /* ---------- Results ---------- */
 #game .result{position:relative;overflow:hidden}
 .result .sum-hero{display:flex;align-items:center;gap:14px}
@@ -2242,6 +2305,16 @@ body:has(#arcade:not([hidden]))::after{display:none}
 @keyframes stamp2{0%{opacity:0;transform:scale(2.4) rotate(18deg)}80%{opacity:1;transform:scale(.95) rotate(6deg)}100%{opacity:1;transform:rotate(5deg)}}
 .result .stat.best{border-color:var(--kin)!important}
 .result .stat.best b{color:var(--kin)}
+:root:not([data-theme="dark"]) .result .stat.best b{color:#8A6210}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .result .stat.best b{color:var(--kin)}}
+:root[data-theme="dark"] .rev-pill{color:var(--ai-ink)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rev-pill{color:var(--ai-ink)!important}}
+/* 8. small controls keep their look but get a 44px tap area */
+.snd,.g-snd,.rev-pill,.st-say,.st-enb,.pt-say,#wr-say{position:relative}
+.snd::before,.g-snd::before,.rev-pill::before,.st-say::before,.st-enb::before,.pt-say::before,#wr-say::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.link{padding-block:10px;margin-block:-10px}
+.btn-ico{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-ico .ico{width:1.1em;height:1.1em}
 @media (max-width:480px){.r-grade{width:60px;height:60px;font-size:2.3rem;border-width:3px}.result .sum-hero .buddy{display:none}.result .stats{gap:8px!important}.result .stat{padding:10px!important}.result .stat b{font-size:1.5rem!important}}
 
 /* ---------- Shared FX layer ---------- */
@@ -2350,7 +2423,7 @@ body:has(#arcade:not([hidden]))::after{display:none}
       <span class="lv" id="p-lv">Lv 1</span><span class="xp"><i id="p-xp"></i></span><span class="p-text" id="p-xptext"></span><span class="p-text" id="p-streak"></span><span class="sync-dot local" id="sync-dot" aria-hidden="true"></span>
     </button>
     <button class="rev-pill" id="rev-pill" data-nav="review" hidden><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="4" y="6" width="14" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3h11a2 2 0 0 1 2 2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>0</b></button>
-    <button class="snd theme-btn" id="theme-btn" type="button" aria-label="Theme: Automatic. Tap for Light."></button><button class="snd" id="snd" aria-pressed="true" aria-label="Sound on"></button>
+    <button class="snd theme-btn" id="theme-btn" type="button" aria-label="Theme: Automatic. Tap for Light."></button><button class="snd" id="snd" aria-pressed="true" aria-label="Sound"></button>
   </div>
 </header>
 
@@ -2443,12 +2516,14 @@ body:has(#arcade:not([hidden]))::after{display:none}
       </div>
     </fieldset>
 
+    <details class="chars-fold" id="chars-fold"><summary><span class="cf-l">Characters</span><span class="cf-v" id="cf-v"></span><span class="cf-c">Change</span></summary>
     <fieldset>
       <legend>Characters</legend>
       <div class="sel-all"><button class="link" id="sel-every">Select everything</button><button class="link" id="sel-clear">Clear all</button></div>
       <div id="groups"></div>
       <div class="count" id="count"></div>
     </fieldset>
+    </details>
 
     <fieldset>
       <legend>Game</legend>
@@ -2542,7 +2617,7 @@ body:has(#arcade:not([hidden]))::after{display:none}
   <section id="arcade" hidden>
     <div class="banner" aria-hidden="true"><div class="banner-art" id="arcade-art"></div></div>
     <h1>Games</h1>
-    <p class="lede">Seven games for earning XP and badges. <span id="arcade-pool"></span></p>
+    <p class="lede">Six games for earning XP and badges. <span id="arcade-pool"></span></p>
     <div class="machines" id="machines"></div>
   </section>
 
@@ -2551,6 +2626,7 @@ body:has(#arcade:not([hidden]))::after{display:none}
   <!-- Profile -->
   <section id="profile" hidden>
     <h1 data-mark="私">Me</h1>
+    <div class="me-tabs" role="tablist" aria-label="Me sections"><button role="tab" data-me="prog">Progress</button><button role="tab" data-me="col">Collection</button><button role="tab" data-me="set">Settings</button></div>
     <button class="me-chart" data-nav="chart"><span class="tc-icon" lang="ja">表</span><span class="tc-body"><b>Your chart</b><span class="tc-sub">Every character, colored by how well you know it</span></span><span class="tc-go" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></span></button>
     <div class="prof-level">
       <div class="seal big" id="pr-seal" lang="ja"></div>
@@ -2687,7 +2763,7 @@ body:has(#arcade:not([hidden]))::after{display:none}
     <div id="chart-body" lang="ja"></div>
     <div class="chart-foot">
       <span id="chart-count"></span>
-      <button class="link" id="reset">Reset all progress</button>
+      <button class="secondary" id="reset">Clear kana chart…</button>
     </div>
   </section>
 </main>
@@ -2994,6 +3070,8 @@ function show(name){
   window.scrollTo(0, 0);
   document.body.dataset.focus = ['play', 'game', 'review'].includes(name) ? '1' : '';
   document.body.dataset.ingame = name === 'game' ? '1' : '';
+  document.title = ({ home: 'Today', learn: 'Learn', setup: 'Practice', play: 'Practice', summary: 'Results', arcade: 'Games', game: 'Games', profile: 'Me', chart: 'Your chart', review: 'Review', particles: 'Particles', read: 'Stories', listen: 'Listening' }[name] || 'Kana') + ' · Kana Practice';
+  if (name !== 'game' && !document.querySelector('.reward')) $('#main').focus({ preventScroll: true });
   if (name === 'home') renderHome();
   if (name === 'read') renderStories();
   if (name === 'setup') renderSetup();
@@ -3048,6 +3126,8 @@ function renderSetup(){
   });
   const n = pool().length;
   $('#count').textContent = n ? `${n} characters selected` : 'No rows selected';
+  const cfv = $('#cf-v'); if (cfv) cfv.textContent = n ? `${n} selected` : 'None yet';
+  const cfo = $('#chars-fold'); if (cfo && !n) cfo.open = true;
   $('#start').disabled = !n;
   $('#start-err').textContent = n ? '' : 'Choose at least one row to start.';
   $('#voice').checked = settings.voice;
@@ -3110,10 +3190,13 @@ function advance(){
   round.i++;
   round.answered = false;
   const choices = round.pool.length > 1 ? round.pool.filter(x => x.id !== round.last) : round.pool;
-  let item = pickWeighted(choices);
-  if (round.extra && round.extra.length && round.i > 1 && Math.random() < .3) item = round.extra.shift();
+  let item = pickWeighted(choices), again = false;
+  const rd = round.redo ? round.redo.findIndex(r => r.at <= round.i && r.it.id !== round.last) : -1;
+  if (rd >= 0) { item = round.redo.splice(rd, 1)[0].it; again = true; }
+  else if (round.extra && round.extra.length && round.i > 1 && Math.random() < .3) item = round.extra.shift();
   round.last = item.id; round.item = item;
   renderQuestion(item);
+  if (again) $('#feedback').insertAdjacentHTML('afterbegin', '<span class="mix-tag again">Try this one again</span> ');
   if (round.extraIds && round.extraIds.has(item.id)) $('#feedback').insertAdjacentHTML('afterbegin', '<span class="mix-tag">Review card from earlier</span> ');
 }
 function buildOptions(item, src){
@@ -3206,8 +3289,8 @@ function resolve(ok, given){
   round.answered = true; round.done++;
   const p = progress[item.id] || { c: 0, w: 0, s: 0 };
   if (ok) { p.c++; p.s++; round.score++; round.streak++; round.best = Math.max(round.best, round.streak); }
-  else { p.w++; p.s = 0; round.streak = 0; round.missed.set(item.id, item); if (round.queue) round.queue.push(item); }
-  progress[item.id] = p; save(); srsTouch(item.id, ok);
+  else { p.w++; p.s = 0; round.streak = 0; round.missed.set(item.id, item); if (round.queue) round.queue.push(item); else { if (!round.redo) round.redo = []; if (!round.redo.some(r => r.it.id === item.id)) round.redo.push({ it: item, at: round.i + 3 }); } }
+  progress[item.id] = p; save(); srsTouch(item.id, ok, ['type', 'dictate', 'write'].includes(settings.mode));
   let gain = 0;
   if (ok) {
     gain = 5 + Math.min(round.streak - 1, 10); round.xp += gain; G.correct++;
@@ -3312,7 +3395,7 @@ function renderChart(){
   $('#chart-count').textContent = `${learned} of ${items.length} learned`;
 }
 $('#reset').addEventListener('click', () => {
-  if (confirm('Reset all progress? Your chart will be cleared.')) { progress = {}; save(); renderChart(); }
+  const n = Object.keys(progress).length; if (confirm(`Clear your progress for ${n} character${n === 1 ? '' : 's'} on the chart? Your level, XP and badges stay. This can't be undone.`)) { progress = {}; save(); renderChart(); }
 });
 
 // Learn
@@ -3661,11 +3744,11 @@ function checkBadges(){
   if (['rain', 'sprint', 'words'].every(m => G.played[m])) unlock('arcade');
 }
 const gameMissed = new Map();
-function mark(it, ok){
+function mark(it, ok, recall = false){
   if (!ok && gameCur) gameMissed.set(it.id, it);
   const p = progress[it.id] || { c: 0, w: 0, s: 0 };
   if (ok) { p.c++; p.s++; G.correct++; } else { p.w++; p.s = 0; }
-  progress[it.id] = p; save(); srsTouch(it.id, ok);
+  progress[it.id] = p; save(); srsTouch(it.id, ok, recall);
 }
 function setBest(id, v, lowerBetter){
   const old = G.best[id];
@@ -3708,7 +3791,33 @@ document.addEventListener('click', e => {
   applyTheme(t); sfx('tap');
   try { if (!$('#learn').hidden) renderLearn(); } catch (err) {}
 });
+const ME_PANE_OF = { 'Badges': 'col', "Musubi's wardrobe": 'col', 'Arcade records': 'prog', 'Daily reviews': 'prog', "Today's goal": 'prog', 'Backup and sync': 'set' };
+function meTabs(pick){
+  const sec = $('#profile');
+  if (!sec.dataset.panesReady) {
+    let cur = 'prog';
+    [...sec.children].forEach(el => {
+      if (el.tagName === 'H1' || el.classList.contains('me-tabs')) return;
+      if (el.id === 'install-box') cur = 'set';
+      if (el.tagName === 'H2') { const t = (el.firstChild && el.firstChild.textContent || '').trim(); if (ME_PANE_OF[t]) cur = ME_PANE_OF[t]; }
+      el.dataset.pane = cur;
+    });
+    sec.dataset.panesReady = '1';
+  }
+  let v = pick; if (!v) { try { v = localStorage.getItem('kana-ui-me-tab'); } catch (e) {} }
+  if (!['prog', 'col', 'set'].includes(v)) v = 'prog';
+  sec.dataset.pane = v;
+  sec.querySelectorAll('[data-me]').forEach(b => { const on = b.dataset.me === v; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+  if (pick) { try { localStorage.setItem('kana-ui-me-tab', v); } catch (e) {} }
+}
+document.addEventListener('click', e => { const b = e.target.closest('#profile [data-me]'); if (!b) return; sfx('tap'); meTabs(b.dataset.me); window.scrollTo(0, 0); });
+document.addEventListener('keydown', e => {
+  const b = e.target.closest && e.target.closest('#profile [data-me]'); if (!b || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const all = [...document.querySelectorAll('#profile [data-me]')], i = all.indexOf(b), n = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length];
+  meTabs(n.dataset.me); n.focus();
+});
 function renderProfile(){
+  meTabs();
   applyTheme(themeNow());
   try { NATIVE.renderUI(); } catch (e) {}
   const L = levelInfo(G.xp), t = titleFor(L.lv);
@@ -3739,7 +3848,7 @@ $('#reset-game').addEventListener('click', () => {
 
 // ===== Juice: shared game feel (bursts, floating text, shake, flashes, count-in, count-up) =====
 const J = (() => {
-  const RM = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+  const RM = () => { try { return motionReduced(); } catch (e) { return false; } };
   let layer = null;
   const L = () => { if (!layer || !layer.isConnected) { layer = document.createElement('div'); layer.className = 'fx-layer'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer); } return layer; };
   const pt = t => { if (!t) return { x: innerWidth / 2, y: innerHeight / 2 }; if (t.getBoundingClientRect) { const r = t.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; } return t; };
@@ -4145,7 +4254,16 @@ const PX = (() => {
   }
   function scan(root){ (root.querySelectorAll ? root : document).querySelectorAll(PIC_SEL).forEach(swap); if (root.matches && root.matches(PIC_SEL)) swap(root); }
   let queued = false;
-  const mo = new MutationObserver(() => { if (queued) return; queued = true; setTimeout(() => { queued = false; scan(document); }, 0); });
+  const pend = new Set();
+  const mo = new MutationObserver(recs => {
+    for (const r of recs) {
+      const t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+      if (t && t.closest) { const p = t.closest(PIC_SEL); if (p) pend.add(p); }
+      if (r.type === 'childList') r.addedNodes.forEach(n => { if (n.nodeType === 1) pend.add(n); });
+    }
+    if (queued || !pend.size) return; queued = true;
+    setTimeout(() => { queued = false; const list = [...pend]; pend.clear(); list.forEach(n => { if (n.isConnected) scan(n); }); }, 0);
+  });
   function start(){ scan(document); mo.observe(document.body, { childList: true, subtree: true, characterData: true }); }
 
   // Trail decorations (SVG) become pixel sprites at a third of their size.
@@ -4280,7 +4398,7 @@ let gameCur = null, gameRev = 0;
 function hudMute(){
   const h = document.querySelector('#game .g-head'); if (!h || h.querySelector('.g-snd')) return;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'g-snd';
-  const paint = () => { const m = AudioSys.muted; b.innerHTML = m ? ICON['volume-x'] : ICON['volume-2']; b.setAttribute('aria-label', m ? 'Sound off' : 'Sound on'); b.setAttribute('aria-pressed', String(!m)); };
+  const paint = () => { const m = AudioSys.muted; b.innerHTML = m ? ICON['volume-x'] : ICON['volume-2']; b.setAttribute('aria-label', 'Sound'); b.setAttribute('aria-pressed', String(!m)); };
   b.addEventListener('click', e => { e.stopPropagation(); AudioSys.setMute(!AudioSys.muted); renderSoundUI(); paint(); sfx('tap'); });
   paint(); const q = h.querySelector('[data-nav="arcade"]'); h.insertBefore(b, q && q.parentNode === h ? q : null);
 }
@@ -5413,7 +5531,7 @@ function rainGame(id){
     if (!J.rm()) { freezeUntil = performance.now() + 50; if (combo % 5 === 0) J.hit(field, combo); }
     J.setNum($('#r-score'), score); J.streakChip(head, combo);
     J.pop(d.el, combo >= 3 ? `+1  連${combo}` : '+1', combo >= 5 ? 'gold big' : 'gold');
-    mark(d.it, true); sfx('scoop'); sfx('lantern', { n: score }); if (combo % 5 === 0) sfx('combo', { n: combo / 5 });
+    mark(d.it, true, true); sfx('scoop'); sfx('lantern', { n: score }); if (combo % 5 === 0) sfx('combo', { n: combo / 5 });
   }
   function miss(d){
     remove(d); d.el.classList.remove('low', 'aim'); d.el.classList.add('gone');
@@ -5424,7 +5542,7 @@ function rainGame(id){
     setTimeout(() => tag.remove(), 2400); missedIds.add(d.it.id);
     if (J.rm()) d.el.remove();
     else d.el.animate([{ transform: base, opacity: 1 }, { transform: `${base} translateY(60px) scale(.9)`, opacity: 0 }], { duration: 420, easing: 'ease-in' }).onfinish = () => d.el.remove();
-    lives--; hearts(); mark(d.it, false); sfx('tear'); sfx('miss'); combo = 0; J.streakChip(head, 0);
+    lives--; hearts(); mark(d.it, false, true); sfx('tear'); sfx('miss'); combo = 0; J.streakChip(head, 0);
     const lost = $('#r-lives').children[lives]; if (lost) J.shake(lost, 1);
     J.shake(field, 1.1); J.flash('bad'); J.burst(tag, { colors: ['#D6EEFA', '#86C3EA', '#FFFFFF'], n: 10, r: 46, grav: 10 });
     field.classList.remove('hurt'); void field.offsetWidth; field.classList.add('hurt');
@@ -6360,7 +6478,7 @@ function wordsGame(id){
     const st = wStat(w.w);
     if (st.c + st.x === 0 && ok) fresh++;
     if (ok) { st.c++; st.s++; } else { st.x++; st.s = 0; }
-    G.ws[w.w] = st; saveG(); srsTouch('w:' + w.w, ok);
+    G.ws[w.w] = st; saveG(); srsTouch('w:' + w.w, ok, false);
     const gain = ok ? Math.round((6 + w.t * 2) * (furiPeeked || (w.kana && furiMode() === 'show') ? .5 : 1)) : 0;
     if (w.kana) $('#w-furi').innerHTML = furiHTML(w.kana, { force: true });
     if (ok) { score++; xp += gain; J.setNum($('#w-sc'), score); G.correct++; }
@@ -7418,7 +7536,7 @@ function sfx(name, o){ AudioSys.play(name, o); NATIVE.buzz(name); }
 function soundScene(name){ AudioSys.scene(name === 'arcade' || name === 'game' ? 'festival' : 'garden'); }
 function renderSoundUI(){
   const m = AudioSys.muted, b = $('#snd');
-  b.setAttribute('aria-pressed', String(!m)); b.setAttribute('aria-label', m ? 'Sound off' : 'Sound on');
+  b.setAttribute('aria-pressed', String(!m)); b.setAttribute('aria-label', 'Sound');
   b.innerHTML = m ? ICON['volume-x'] : ICON['volume-2'];
   const a = $('#opt-sfx'), mu = $('#opt-music');
   if (a) a.checked = !m; if (mu) mu.checked = AudioSys.music;
@@ -7882,10 +8000,19 @@ function pumpRewards(){
   const r = rewardQ.shift(); rewardOpen = true;
   (r.type === 'badge' ? showStamp : showLevelUp)(r);
 }
+let rewardReturn = null;
+function rewardInert(on){
+  document.querySelectorAll('body > header, body > main, body > nav').forEach(x => { x.inert = on; });
+  if (on) { if (!rewardReturn) rewardReturn = document.activeElement; }
+}
 function closeReward(){
   const el = document.querySelector('.reward:not(.out)'); if (!el) return;
   clearTimeout(rewardTimer); el.classList.add('out');
-  setTimeout(() => { el.remove(); rewardOpen = false; pumpRewards(); }, 320);
+  setTimeout(() => {
+    el.remove(); rewardOpen = false;
+    if (!rewardQ.length || gameCur) { rewardInert(false); const r = rewardReturn; rewardReturn = null; if (r && r !== document.body && r.isConnected && r.focus) r.focus({ preventScroll: true }); else { const pa = document.querySelector('#game .result .primary'); (pa || $('#main')).focus({ preventScroll: true }); } }
+    pumpRewards();
+  }, 320);
 }
 function inkSeal(text){
   const len = [...text].length, fs = len > 2 ? 26 : len > 1 ? 36 : 50;
@@ -7906,8 +8033,7 @@ function showStamp({ b }){
   el.querySelector('.rw-btn').addEventListener('click', closeReward);
   el.querySelector('.rw-back').addEventListener('click', closeReward);
   setTimeout(() => sfx('badge'), 380);
-  el.querySelector('.rw-btn').focus({ preventScroll: true });
-  rewardTimer = setTimeout(closeReward, 4500);
+  rewardInert(true); el.querySelector('.rw-btn').focus({ preventScroll: true });
 }
 function showLevelUp({ lv }){
   const t = titleFor(lv), fresh = OUTFITS.find(o => o.lv === lv);
@@ -7926,10 +8052,13 @@ function showLevelUp({ lv }){
   const w = el.querySelector('[data-wear]');
   if (w) w.addEventListener('click', () => { equipOutfit(w.dataset.wear); w.textContent = 'Wearing'; w.disabled = true; el.querySelector('.dance').innerHTML = mascot('happy'); });
   confetti(); setTimeout(confetti, 700); sfx('level');
-  el.querySelector('.rw-btn').focus({ preventScroll: true });
+  rewardInert(true); el.querySelector('.rw-btn').focus({ preventScroll: true });
 }
 document.addEventListener('keydown', e => {
   if (!rewardOpen) return;
+  const dlg = document.querySelector('.reward:not(.out)');
+  if (e.key === 'Tab' && dlg) { const f = [...dlg.querySelectorAll('button:not([disabled])')]; if (f.length) { const i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } return; }
+  if (e.key !== 'Escape' && !(dlg && dlg.contains(e.target))) return;
   if (['Enter', 'Escape', ' '].includes(e.key)) { const t = e.target; if (e.key !== 'Escape' && t.matches && t.matches('.wear')) return; e.preventDefault(); e.stopPropagation(); closeReward(); }
 }, true);
 
@@ -8157,14 +8286,14 @@ if (!G.dayLog) { G.dayLog = {}; Object.keys(G.revDays || {}).forEach(d => G.dayL
 function logDay(){ if (!G.dayLog) G.dayLog = {}; const d = dayStr(); G.dayLog[d] = (G.dayLog[d] || 0) + 1; }
 // recall on cards that had gone 7+ days, counted only when they came due: the honest "do you still know it" number
 function logRecall(c, ok){ if (!c || (c.iv || 0) < 7) return; const r = G.ret || (G.ret = { n: 0, ok: 0 }); r.n++; if (ok) r.ok++; }
-function srsTouch(id, ok){
+function srsTouch(id, ok, recall = true){
   if (!G.srs) G.srs = {};
   const c = G.srs[id];
-  logDay(); if (c && c.due <= Date.now()) logRecall(c, ok);
+  logDay(); if (c && c.due <= Date.now() && recall) logRecall(c, ok);
   if (ok && !c) G.srs[id] = { iv: 0, ease: 2.3, due: todayStart() + DAY, reps: 0, lapses: 0 };
   else if (ok && c.due <= Date.now()) {
     // a correct answer on a due card counts as a Good review, so time in the games is review time too
-    const iv = nextIv(c, 'good'); c.iv = iv; c.reps = (c.reps || 0) + 1; c.due = todayStart() + iv * DAY; delete c.miss;
+    const iv = nextIv(c, recall ? 'good' : 'hard'); c.iv = iv; c.reps = (c.reps || 0) + 1; c.due = todayStart() + iv * DAY; delete c.miss;
     if (gameCur) gameRev++;
   }
   else if (!ok && c) { if (c.iv >= 1) c.lapses = (c.lapses || 0) + 1; c.iv = 0; c.miss = 1; c.due = Math.min(c.due, Date.now()); }
@@ -8209,23 +8338,38 @@ function nextReview(){
   const f = rv.info, again = rv.failed.has(rv.id);
   $('#rv-count').textContent = `${Math.min(rv.done + 1, rv.total)} of ${rv.total}`;
   $('#rv-bar').style.width = (rv.done / Math.max(1, rv.total) * 100) + '%';
-  const long = [...f.prompt].length;
+  const long = [...f.prompt].length, cc = G.srs[rv.id];
+  rv.typed = !again && f.kind !== 'Kanji' && !!cc && (cc.reps || 0) >= 2; rv.t0 = Date.now();
   $('#rv-stage').innerHTML = `
     <span class="wtag t2">${again ? '<b>Try again</b> · ' : ''}${f.kind}</span>
     ${f.pic && f.kind === 'Word' ? `<div class="w-pic pic" aria-hidden="true">${f.pic}</div>` : ''}
     <div id="rv-furi">${f.furi ? furiHTML(f.furi) : ''}</div>
     <div class="cells ${long > 1 ? 'word' : ''}" lang="ja">${cellsHTML(f.prompt)}</div>
     <p class="rv-q">${f.q}</p>
-    <div class="answers" id="rv-ans">${f.opts.map((o, n) => `<button class="ans" data-a="${o.replace(/"/g, '&quot;')}"><span class="num">${n + 1}</span>${o}</button>`).join('')}</div>
+    ${rv.typed ? `<form class="rv-type type-row" id="rv-type" autocomplete="off"><input id="rv-in" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Type it in romaji" aria-label="${f.kind === 'Word' ? 'Reading of the word' : 'Reading'} in romaji"><button class="primary" type="submit">Check</button></form><button type="button" class="link rv-idk" id="rv-idk">I don’t remember</button>`
+      : `<div class="answers" id="rv-ans">${f.opts.map((o, n) => `<button class="ans" data-a="${o.replace(/"/g, '&quot;')}"><span class="num">${n + 1}</span>${o}</button>`).join('')}</div>`}
     <div class="feedback" id="rv-fb" role="status" aria-live="polite"></div>
     <div class="rv-grades" id="rv-grades" hidden></div>
     <div class="next-wrap"><button class="secondary" id="rv-next" hidden>Next</button></div>
-    <p class="keys">Keys 1 to 4 answer. After a correct answer, 1 Hard, 2 Good, 3 Easy. Enter picks Good.</p>`;
+    <p class="keys">${rv.typed ? 'Type the reading and press Enter.' : 'Keys 1 to 4 answer.'} After a correct answer, 1 Hard, 2 Good, 3 Easy.</p>`;
+  if (rv.typed) setTimeout(() => { const i = $('#rv-in'); if (i && rv && !rv.answered) i.focus({ preventScroll: true }); }, 60);
 }
-function reviewAnswer(b){
+function reviewTyped(raw){
+  if (!rv || rv.answered) return;
+  const f = rv.info, val = String(raw || '').toLowerCase().replace(/\s+/g, '');
+  let accept = [f.answer];
+  if (f.kind === 'Word') { const w = wordById(rv.id); if (w) accept = [w.r, ...romajiVariants(kanaToRomaji(w.kana || w.w))]; }
+  else if (f.it) accept = [...f.it.alts, f.it.r];
+  const vn = demacron(val), ok = !!val && accept.some(a => { const an = demacron(String(a).toLowerCase().replace(/\s+/g, '')); return an === val || an === vn; });
+  const inp = $('#rv-in'); if (inp) { inp.disabled = true; inp.classList.add(ok ? 'ok' : 'bad'); }
+  const fm = $('#rv-type'); if (fm) fm.querySelector('button').disabled = true;
+  const idk = $('#rv-idk'); if (idk) idk.hidden = true;
+  reviewAnswer(null, { ok, val });
+}
+function reviewAnswer(b, typed){
   if (!rv || rv.answered) return; rv.answered = true;
-  const f = rv.info, ok = b.dataset.a === f.answer, c = G.srs[rv.id];
-  logDay(); logRecall(c, ok);
+  const f = rv.info, ok = typed ? typed.ok : b.dataset.a === f.answer, c = G.srs[rv.id], slow = Date.now() - (rv.t0 || Date.now()) > (typed ? 10000 : 6000);
+  logDay(); if (typed) logRecall(c, ok);
   if (f.furi) $('#rv-furi').innerHTML = furiHTML(f.furi, { force: true });
   document.querySelectorAll('#rv-ans .ans').forEach(x => { x.disabled = true; x.classList.add(x.dataset.a === f.answer ? 'correct' : x === b ? 'wrong' : 'dim'); });
   if (settings.voice) speak(f.say);
@@ -8234,7 +8378,10 @@ function reviewAnswer(b){
   if (!ok) {
     c.lapses = (c.lapses || 0) + 1; c.ease = Math.max(1.3, (c.ease || 2.3) - .2); c.iv = 0; c.miss = 1; c.due = Date.now();
     rv.failed.add(rv.id); rv.q.splice(Math.min(3, rv.q.length), 0, rv.id);
-    fb.innerHTML = `<span class="no">Not quite.</span> ${K(f.prompt)}${f.pic && f.kind !== 'Word' ? `<span class="pic">${f.pic}</span>` : ''} is <b>${f.answer}</b>${f.extra ? `, ${f.extra}` : ''}. It will come back in a moment.${hookCue(f.prompt)}${leechHTML(f, c)}`;
+    const given = typed ? typed.val : b.dataset.a, pk = !typed && f.it ? ALL.find(x => x.script === f.it.script && x.r === given) : null;
+    const twin = pk && f.it.kana.length === 1 && CONFUSABLE.some(g => g.includes(pk.kana) && g.includes(f.it.kana));
+    const chose = typed ? (given ? ` You typed <b>${escH(given)}</b>.` : '') : pk ? ` You picked <b>${escH(given)}</b>, which is ${K(pk.kana)}${twin ? ', a look-alike' : ''}.` : ` You picked <b>${escH(given)}</b>.`;
+    fb.innerHTML = `<span class="no">Not quite.</span>${chose} ${K(f.prompt)}${f.pic && f.kind !== 'Word' ? `<span class="pic">${f.pic}</span>` : ''} is <b>${f.answer}</b>${f.extra ? `, ${f.extra}` : ''}. It will come back in a moment.${hookCue(f.prompt)}${leechHTML(f, c)}`;
     saveG(); const nx = $('#rv-next'); nx.hidden = false; nx.focus({ preventScroll: true });
     return;
   }
@@ -8242,8 +8389,8 @@ function reviewAnswer(b){
   fb.innerHTML = `<span class="yes">Correct.</span> ${K(f.prompt)}${f.pic && f.kind !== 'Word' ? `<span class="pic">${f.pic}</span>` : ''} is <b>${f.answer}</b>${f.extra ? `, ${f.extra}` : ''}.`;
   if (rv.failed.has(rv.id)) { finishCard('good', true); const nx = $('#rv-next'); nx.hidden = false; nx.focus({ preventScroll: true }); return; }
   const g = $('#rv-grades'); g.hidden = false;
-  g.innerHTML = `<p class="muted">How well did you know it?</p>${[['hard', 'Hard'], ['good', 'Good'], ['easy', 'Easy']].map(([k, l], n) => `<button class="grade g-${k}" data-g="${k}"><b>${l}</b><span>${ivLabel(nextIv(c, k))}</span><i>${n + 1}</i></button>`).join('')}`;
-  g.querySelector('[data-g=good]').focus({ preventScroll: true });
+  g.innerHTML = `<p class="muted">How well did you know it?</p>${[['hard', 'Hard'], ['good', 'Good'], ['easy', 'Easy']].filter(([k]) => typed || k !== 'easy').map(([k, l], n) => `<button class="grade g-${k}" data-g="${k}"><b>${l}</b><span>${ivLabel(nextIv(c, k))}</span><i>${n + 1}</i></button>`).join('')}`;
+  g.querySelector(slow ? '[data-g=hard]' : '[data-g=good]').focus({ preventScroll: true });
 }
 function finishCard(grade, silent){
   const c = G.srs[rv.id]; if (!c) return;
@@ -8303,16 +8450,18 @@ function reviewDone(empty){
 document.addEventListener('click', e => {
   if ($('#review').hidden) return;
   const a = e.target.closest('#rv-ans .ans'); if (a) return reviewAnswer(a);
+  if (e.target.closest('#rv-idk')) return reviewTyped('');
   const g = e.target.closest('[data-g]'); if (g && rv && rv.answered) return finishCard(g.dataset.g);
   if (e.target.closest('#rv-next')) return nextReview();
 });
+document.addEventListener('submit', e => { if (e.target.id !== 'rv-type') return; e.preventDefault(); reviewTyped($('#rv-in').value); });
 document.addEventListener('keydown', e => {
   if ($('#review').hidden || !rv) return;
   if (e.target.closest && e.target.closest('textarea, input')) return;
   const t = e.target; if (t.tagName === 'BUTTON' && !t.disabled && (e.key === 'Enter' || e.key === ' ')) return;
   if (!rv.answered && /^[1-4]$/.test(e.key)) { const b = document.querySelectorAll('#rv-ans .ans')[+e.key - 1]; if (b) reviewAnswer(b); return; }
   const grades = !$('#rv-grades').hidden;
-  if (rv.answered && grades && /^[1-3]$/.test(e.key)) { finishCard(['hard', 'good', 'easy'][+e.key - 1]); return; }
+  if (rv.answered && grades && /^[1-3]$/.test(e.key)) { const gb = document.querySelectorAll('#rv-grades .grade')[+e.key - 1]; if (gb) finishCard(gb.dataset.g); return; }
   if (rv.answered && e.key === 'Enter') { e.preventDefault(); if (grades) finishCard('good'); else nextReview(); }
 }, false);
 function renderReviewEntry(){
@@ -8546,7 +8695,7 @@ function startWrite(item){
   const J = item.script === 'j';
   const q = J ? `<span class="wq-big">${item.r}</span><span class="wq-sub" lang="ja">${KJ[item.kana] ? KJ[item.kana].say : ''}</span>` : `<span class="wq-big">${item.r}</span><span class="wq-sub">${item.script === 'k' ? 'in katakana' : 'in hiragana'}</span>`;
   $('#prompt').innerHTML = `<div class="write-wrap">
-    <div class="write-q">${q}${canSpeak ? '<button class="speak" id="wr-say" aria-label="Hear it">🔊</button>' : ''}</div>
+    <div class="write-q">${q}${canSpeak ? `<button class="speak btn-ico" id="wr-say" aria-label="Hear it">${ICON['volume-2']}</button>` : ''}</div>
     <div class="cells"><div class="cell stroke-cell write-pad${dense ? ' dense' : ''}"><svg viewBox="0 0 100 100" class="sv tracing" role="img" aria-label="Writing area"><g class="ghost"></g><g class="ink"></g><polyline class="live" points=""/></svg></div></div>
     <div class="write-tools"><span id="wr-status">Stroke 1 of ${n}</span><button class="link" id="wr-hint">Hint</button><button class="link" id="wr-clear">Start over</button><button class="link" id="wr-give">Show answer</button></div>
   </div>`;
@@ -9036,7 +9185,7 @@ function pqSentHTML(q, res, cur){
   })).map(t => `<span>${t}</span>`).join('<i class="sp"> </i>');
 }
 const ptSpeakText = s => s.replace(/[\[\]\s]/g, '');
-const ptSpeakBtn = s => canSpeak ? `<button class="pt-say" data-say="${ptSpeakText(s)}" aria-label="Hear this sentence">🔊</button>` : '';
+const ptSpeakBtn = s => canSpeak ? `<button class="pt-say" data-say="${ptSpeakText(s)}" aria-label="Hear this sentence">${ICON['volume-2']}</button>` : '';
 function ptExample([jp, en]){
   return `<div class="pt-ex"><div class="pt-jp" lang="ja">${ptSentHTML(jp)}${ptSpeakBtn(jp)}</div>${settings.ptRomaji !== false ? `<div class="pt-rom">${ptRomaji(jp)}</div>` : ''}<div class="pt-en">${en}</div></div>`;
 }
@@ -9422,7 +9571,7 @@ function renderStoryBody(){
     <button class="link back-link" data-rd="list">← All stories</button>
     <div class="st-head"><span class="st-ic big" aria-hidden="true">${st.icon}</span><div><h1 lang="ja">${stTokens(st.jp).map((t, i) => t.p ? t.p : (t.r !== t.s ? `<ruby>${t.s}<rt>${t.r}</rt></ruby>` : t.s)).join('')}</h1><p class="st-en">${st.en}</p></div></div>
     <div class="st-tools">
-      ${canSpeak ? '<button class="secondary" data-rd="aloud">🔊 Read it to me</button>' : ''}
+      ${canSpeak ? `<button class="secondary btn-ico" data-rd="aloud">${ICON['volume-2']}<span>Read it to me</span></button>` : ''}
       <button class="secondary" data-rd="en" aria-pressed="${stCur.showEn}">${stCur.showEn ? 'Hide' : 'Show'} all English</button>
       ${kanji ? furiToggleBtn() : ''}
     </div>
@@ -9430,7 +9579,7 @@ function renderStoryBody(){
     <ol class="st-lines" lang="ja">${st.s.map(([line, en], li) => `
       <li class="st-line" data-line="${li}">
         <div class="st-jp">${stJoin(stTokens(line).map((t, i) => [t, stTokHTML(t, i, li)]))}</div>
-        <div class="st-ctl">${canSpeak ? `<button class="st-say" data-rd="say" data-li="${li}" aria-label="Hear this line">🔊</button>` : ''}<button class="st-enb" data-rd="enl" data-li="${li}" aria-expanded="${stCur.showEn}">EN</button></div>
+        <div class="st-ctl">${canSpeak ? `<button class="st-say btn-ico" data-rd="say" data-li="${li}" aria-label="Hear this line">${ICON['volume-2']}</button>` : ''}<button class="st-enb" data-rd="enl" data-li="${li}" aria-expanded="${stCur.showEn}">EN</button></div>
         <p class="st-tr" lang="en" ${stCur.showEn ? '' : 'hidden'}>${en}</p>
         <div class="st-pop" hidden></div>
       </li>`).join('')}</ol>
@@ -9465,7 +9614,7 @@ document.addEventListener('click', e => {
     document.querySelectorAll('.st-w.on').forEach(x => x.classList.remove('on'));
     if (!pop.hidden && pop.dataset.i === String(i)) { pop.hidden = true; return; }
     w.classList.add('on'); pop.dataset.i = i; pop.hidden = false;
-    pop.innerHTML = `<b class="sp-w">${t.r !== t.s ? `<ruby>${t.s}<rt>${t.r}</rt></ruby>` : t.s}</b><span class="sp-r">${t.r !== t.s ? t.r + ' · ' : ''}<i>${stRom(t)}</i></span><span class="sp-g" lang="en">${escH(t.g)}</span>${canSpeak ? `<button class="st-say" data-rd="sayw" data-w="${t.r}" aria-label="Hear this word">🔊</button>` : ''}`;
+    pop.innerHTML = `<b class="sp-w">${t.r !== t.s ? `<ruby>${t.s}<rt>${t.r}</rt></ruby>` : t.s}</b><span class="sp-r">${t.r !== t.s ? t.r + ' · ' : ''}<i>${stRom(t)}</i></span><span class="sp-g" lang="en">${escH(t.g)}</span>${canSpeak ? `<button class="st-say btn-ico" data-rd="sayw" data-w="${t.r}" aria-label="Hear this word">${ICON['volume-2']}</button>` : ''}`;
     if (settings.voice !== false && canSpeak) speak(t.r);
     return;
   }
@@ -9666,7 +9815,7 @@ function spPaint(){
 function spCheck(){
   if (!ls || ls.answered) return; ls.answered = true;
   const w = ls.list[ls.i], built = ls.built.map(t => t.c).join(''), ok = built === w.w;
-  if (!G.ws) G.ws = {}; const st = wStat(w.w); if (ok) { st.c++; st.s++; } else { st.x++; st.s = 0; } G.ws[w.w] = st; saveG(); srsTouch('w:' + w.w, ok);
+  if (!G.ws) G.ws = {}; const st = wStat(w.w); if (ok) { st.c++; st.s++; } else { st.x++; st.s = 0; } G.ws[w.w] = st; saveG(); srsTouch('w:' + w.w, ok, false);
   const target = [...w.w];
   document.querySelectorAll('#sp-slots .sp-t').forEach((b, k) => { b.disabled = true; b.classList.add(ls.built[k] && ls.built[k].c === target[k] ? 'good' : 'bad'); });
   document.querySelectorAll('#sp-bank .sp-t').forEach(b => b.disabled = true);
@@ -9702,12 +9851,12 @@ function renderHook(it){
   const h = (G.hooks || {})[it.kana];
   box.dataset.k = it.kana;
   box.innerHTML = h
-    ? `<div class="hook-have"><span class="hook-l">✏️ Your memory hook</span><p>${escH(h)}</p><button class="link" data-hook="edit">Edit</button> <button class="link" data-hook="del">Remove</button></div>`
-    : `<button class="hook-new" data-hook="new" title="Hooks you invent yourself stick better than ready-made ones.">✏️ Add your own memory hook</button>`;
+    ? `<div class="hook-have"><span class="hook-l">Your memory hook</span><p>${escH(h)}</p><button class="link" data-hook="edit">Edit</button> <button class="link" data-hook="del">Remove</button></div>`
+    : `<button class="hook-new" data-hook="new" title="Hooks you invent yourself stick better than ready-made ones.">+ Add your own memory hook</button>`;
 }
 function hookEditor(k){
   const box = $('#lhook'), h = (G.hooks || {})[k] || '';
-  box.innerHTML = `<label class="hook-ed"><span class="hook-l">✏️ Your memory hook for <span lang="ja">${k}</span></span><textarea id="hook-text" maxlength="160" rows="2" placeholder="A picture, a story or a sound-alike that helps you remember it">${escH(h)}</textarea></label><div class="hook-btns"><button class="primary" data-hook="save">Save hook</button><button class="secondary" data-hook="cancel">Cancel</button></div>`;
+  box.innerHTML = `<label class="hook-ed"><span class="hook-l">Your memory hook for <span lang="ja">${k}</span></span><textarea id="hook-text" maxlength="160" rows="2" placeholder="A picture, a story or a sound-alike that helps you remember it">${escH(h)}</textarea></label><div class="hook-btns"><button class="primary" data-hook="save">Save hook</button><button class="secondary" data-hook="cancel">Cancel</button></div>`;
   $('#hook-text').focus();
 }
 document.addEventListener('click', e => {
@@ -9725,7 +9874,7 @@ document.addEventListener('click', e => {
     sfx('pop'); renderHook({ kana: k });
   }
 });
-const hookCue = k => { const h = (G.hooks || {})[k]; return h ? `<span class="hook-cue">✏️ Your hook: ${escH(h)}</span>` : ''; };
+const hookCue = k => { const h = (G.hooks || {})[k]; return h ? `<span class="hook-cue"><b>Your hook:</b> ${escH(h)}</span>` : ''; };
 
 // ----- Daily missions and the seal book -----
 const MISSIONS = {
@@ -9742,11 +9891,15 @@ function seededPick(keys, seed, n){
   const a = keys.slice(); for (let i = a.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 13), 1274126177); const j = Math.abs(h) % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
   return a.slice(0, n);
 }
+function dayMissions(keys, d){
+  if (keys.includes('review') && dueIds().length >= 5) return ['review', ...seededPick(keys.filter(k => k !== 'review'), d, 2)];
+  return seededPick(keys, d, 3);
+}
 function ensureDay(){
   const d = dayStr();
   if (G.day && G.day.d === d) return;
   const keys = Object.keys(MISSIONS).filter(k => !MISSIONS[k].ok || MISSIONS[k].ok());
-  G.day = { d, m: seededPick(keys, d, 3), b: { correct: G.correct || 0, rv: G.rvCount || 0, pt: ptTotal(), reads: G.reads || 0, wr: G.writeOk || 0 }, done: {} };
+  G.day = { d, m: dayMissions(keys, d), b: { correct: G.correct || 0, rv: G.rvCount || 0, pt: ptTotal(), reads: G.reads || 0, wr: G.writeOk || 0 }, done: {} };
   missionBusy = true; try { saveG(); } finally { missionBusy = false; }
 }
 let missionBusy = false;
@@ -9768,7 +9921,7 @@ function missionTick(){
     if (changed) { localStorage.setItem(GKEY, JSON.stringify(G)); markChange(); renderPlayer(); if (!$('#home').hidden) renderHome(); }
   } catch (e) {} finally { missionBusy = false; }
 }
-function ensureDayQuiet(){ const d = dayStr(); if (G.day && G.day.d === d) return; const keys = Object.keys(MISSIONS).filter(k => !MISSIONS[k].ok || MISSIONS[k].ok()); G.day = { d, m: seededPick(keys, d, 3), b: { correct: G.correct || 0, rv: G.rvCount || 0, pt: ptTotal(), reads: G.reads || 0, wr: G.writeOk || 0 }, done: {} }; }
+function ensureDayQuiet(){ const d = dayStr(); if (G.day && G.day.d === d) return; const keys = Object.keys(MISSIONS).filter(k => !MISSIONS[k].ok || MISSIONS[k].ok()); G.day = { d, m: dayMissions(keys, d), b: { correct: G.correct || 0, rv: G.rvCount || 0, pt: ptTotal(), reads: G.reads || 0, wr: G.writeOk || 0 }, done: {} }; }
 const WEEK_KANJI = ['日', '月', '火', '水', '木', '金', '土'];
 function sealSVG(kanji, on){
   return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="7" fill="${on ? 'var(--shu)' : 'none'}" stroke="${on ? 'var(--shu)' : 'var(--edge)'}" stroke-width="2" ${on ? '' : 'stroke-dasharray="4 3"'} transform="rotate(${on ? -4 : 0} 24 24)"/><rect x="9" y="9" width="30" height="30" rx="4" fill="none" stroke="${on ? 'rgba(255,255,255,.55)' : 'none'}" stroke-width="1.2" transform="rotate(-4 24 24)"/><text x="24" y="31.5" text-anchor="middle" font-family="Shippori Mincho B1, serif" font-weight="800" font-size="21" fill="${on ? '#fff' : 'var(--edge)'}" transform="rotate(${on ? -4 : 0} 24 24)">${kanji}</text></svg>`;
@@ -9784,7 +9937,7 @@ function missionsHTML(){
   ensureDayQuiet();
   const done = G.day.m.filter(k => G.day.done[k]).length;
   return `<div class="missions"><div class="ms-head"><b>Today’s missions</b><small>${done} of 3 done · +15 XP each</small></div>${G.day.m.map(k => { const M = MISSIONS[k], v = Math.max(0, Math.min(M.n, M.v(G.day.b))), ok = G.day.done[k]; return `
-    <button class="ms${ok ? ' ok' : ''}" data-home="m-${M.go}"><span class="ms-check" aria-hidden="true">${ok ? '✓' : ''}</span><span class="ms-body"><span class="ms-t">${M.t}</span><span class="m-bar"><i style="width:${v / M.n * 100}%"></i></span></span><span class="ms-n">${ok ? 'Done' : `${v}/${M.n}`}</span></button>`; }).join('')}</div>`;
+    <button class="ms${ok ? ' ok' : ''}" data-home="m-${M.go}" style="--p:${ok ? 1 : (v / M.n).toFixed(3)}"><span class="ms-check" aria-hidden="true" lang="ja">${ok ? '済' : ''}</span><span class="ms-body"><span class="ms-t">${M.t}</span><span class="m-bar"><i style="width:${v / M.n * 100}%"></i></span></span><span class="ms-n">${ok ? 'Done' : `${v}/${M.n}`}</span></button>`; }).join('')}</div>`;
 }
 
 // ----- Study plan (when and after what) -----
@@ -9858,13 +10011,16 @@ function renderHome(){
   const fz = G.freezes === undefined ? 1 : G.freezes;
   const card = (c, big) => `<button class="${big ? 'next-card' : 'tcard'}" data-home="${c.kind}"${c.pid ? ` data-pid="${c.pid}"` : ''}${c.sid ? ` data-sid="${c.sid}"` : ''}><span class="tc-icon" lang="ja">${c.icon}</span><span class="tc-body"><span class="tc-label">${c.label}</span><b>${c.title}</b><span class="tc-sub">${c.sub}</span></span><span class="tc-go" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></span></button>`;
   $('#home').innerHTML = `
-    <div class="home-head">
-      <div><p class="eyebrow" lang="ja">${jp}</p><h1>${greet}</h1></div>
+    <div class="home-stage">
+      <div class="hs-art" aria-hidden="true">${sceneSVG(hr >= 17 || hr < 5 ? 'night' : 'wave')}</div>
+      <div class="hs-buddy buddy" aria-hidden="true">${mascot(tx >= DAILY_GOAL ? 'happy' : 'idle')}</div>
+      <div class="hs-bubble" lang="ja">${jp}</div>
       <div class="goal-ring" role="img" aria-label="Today’s goal: ${tx} of ${DAILY_GOAL} XP">
         <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" class="gr-bg"/><circle cx="28" cy="28" r="22" class="gr-fg" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - ringPct)}"/></svg>
         <span><b>${Math.min(tx, DAILY_GOAL)}</b><small>/${DAILY_GOAL} XP</small></span>
       </div>
     </div>
+    <h1 class="home-h1">${greet}</h1>
     <p class="home-status">${streak ? `<b>${streak}-day streak.</b> ` : ''}${tx >= DAILY_GOAL ? 'Today’s goal is done. Anything more is a bonus.' : `Earn ${DAILY_GOAL - tx} more XP today to reach your goal.`}</p>
     ${card(main, true)}
     ${missionsHTML().replace('</small></div>', `</small><span class="freeze" title="A streak freeze covers a day you miss. You earn one every 7 days in a row, up to 2.">❄ ${fz} streak freeze${fz === 1 ? '' : 's'}</span></div>`)}
@@ -9882,6 +10038,7 @@ function renderHome(){
       ${homeMeter('Stories read', '読', Object.keys(G.read || {}).length, STORIES.length, 'learn-r')}
     </div>
     <p class="home-foot">Level ${L.lv} · ${G.xp} XP in total · <button class="link" data-nav="chart">See your chart</button></p></details>`;
+  const hsv = $('#home .hs-art svg'); if (hsv) hsv.setAttribute('preserveAspectRatio', 'xMidYMid slice');
   const hm = $('#home .home-more'); if (hm) hm.addEventListener('toggle', () => { try { localStorage.setItem('kana-ui-home-more', hm.open ? '1' : '0'); } catch (e) {} });
 }
 document.addEventListener('click', e => {
